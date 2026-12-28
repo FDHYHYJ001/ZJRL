@@ -6,1639 +6,2142 @@
 <title>追剧日历</title>
 <style>
   :root {
-    --bg: #f6f7fb;
-    --bg-pure: #ffffff;
-    --text: #1c1c1e;
-    --text-sub: #6e6e73;
-    --text-muted: #8e8e93;
-    --glass-bg: rgba(255, 255, 255, 0.72);
-    --glass-bg-strong: rgba(255, 255, 255, 0.88);
-    --glass-border: rgba(255, 255, 255, 0.9);
-    --glass-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    --glass-shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    --radius-xl: 26px;
-    --radius-lg: 20px;
-    --radius-md: 14px;
-    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Inter", system-ui, sans-serif;
+    --bg: #090a0e;
+    --panel: #16181f;
+    --panel-soft: #1c1f28;
+    --card: rgba(34, 37, 48, 0.72);
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f3f5f9;
+    --sub: #9aa2b1;
+    --muted: #6c7382;
+    --accent: #4dd0e1;
+    --pink: #e85d8f;
+    --font: "SF Pro Display", "PingFang SC", "Inter", system-ui, sans-serif;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
     font-family: var(--font);
-    background: #ffffff;
+    background: #090a0e;
     color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
   }
 
-  /* 隐藏横向滚动条（修复图一红框横条） */
-  .no-scrollbar {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* 顶部 iOS 液态玻璃导航 */
+  /* ================= 顶部胶囊导航 ================= */
   .topbar {
     position: sticky;
     top: 0;
-    z-index: 300;
+    z-index: 200;
     display: flex;
+    justify-content: center;
     align-items: center;
-    justify-content: space-between;
-    padding: 12px 22px;
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(28px) saturate(190%);
-    -webkit-backdrop-filter: blur(28px) saturate(190%);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 14px 24px;
+    background: linear-gradient(to bottom, rgba(9,10,14,0.94), rgba(9,10,14,0.55), transparent);
+    backdrop-filter: blur(14px);
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: -0.2px;
-    color: var(--text);
-  }
-  .brand-icon {
-    width: 32px; height: 32px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #0a84ff, #5e5ce6);
-    color: #fff;
-    display: grid; place-items: center;
-    font-weight: 900; font-size: 15px;
-    box-shadow: 0 6px 16px rgba(10, 132, 255, 0.28);
-  }
-
   .nav-pill {
     display: flex;
     align-items: center;
-    gap: 4px;
-    padding: 4px;
+    gap: 6px;
+    padding: 5px 8px;
     border-radius: 999px;
-    background: rgba(118, 118, 128, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
   }
   .nav-btn {
-    padding: 7px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 18px;
     border-radius: 999px;
     border: none;
     background: transparent;
-    color: var(--text-sub);
-    font-size: 13px;
-    font-weight: 700;
+    color: #b8bfcc;
+    font-size: 13.5px;
+    font-weight: 600;
     cursor: pointer;
+    transition: all 0.2s;
     font-family: inherit;
-    transition: all 0.2s ease;
   }
+  .nav-btn:hover { color: #fff; }
   .nav-btn.active {
-    background: #ffffff;
-    color: #0a84ff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    background: rgba(255,255,255,0.18);
+    color: #fff;
   }
-  .nav-right-btn {
-    padding: 7px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.9);
-    background: var(--glass-bg);
-    backdrop-filter: blur(16px);
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--text);
+  .nav-icon-btn {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #cfd5e2;
+    display: grid; place-items: center;
     cursor: pointer;
-    box-shadow: var(--glass-shadow-sm);
   }
 
-  .container {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 16px 20px 100px;
-  }
-
-  .page { display: none; animation: fadeIn 0.28s ease; }
+  /* ================= 容器与页面 ================= */
+  .container { max-width: 1400px; margin: 0 auto; padding: 0 28px 90px; }
+  .page { display: none; animation: fadeUp 0.3s ease; }
   .page.active { display: block; }
-  @keyframes fadeIn {
+  @keyframes fadeUp {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* 通用区块标题 */
-  .section-head {
+  /* ================= 评分徽章组件 ================= */
+  .ratings-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    margin: 24px 4px 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #d5dae5;
   }
-  .section-title {
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: -0.3px;
-    color: var(--text);
-  }
-  .section-more {
-    font-size: 13px;
+  .rating-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-weight: 600;
-    color: #0a84ff;
-    cursor: pointer;
+    font-size: 12px;
   }
-
-  /* ============================================================
-     iOS 液态玻璃通用卡片与横向滚动轨道（无滚动条）
-     ============================================================ */
-  .h-scroll {
-    display: flex;
-    gap: 14px;
-    overflow-x: auto;
-    padding: 4px 2px 8px;
-    scroll-snap-type: x mandatory;
+  .badge-imdb {
+    background: #f5c518;
+    color: #000;
+    font-weight: 900;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 3px;
+    letter-spacing: -0.3px;
+    line-height: 1.1;
   }
-  .h-scroll > * {
-    scroll-snap-align: start;
-    flex-shrink: 0;
+  .badge-tmdb {
+    background: linear-gradient(90deg, #01b4e4, #90cea1);
+    color: #0b0e14;
+    font-weight: 900;
+    font-size: 9.5px;
+    padding: 2px 5px;
+    border-radius: 3px;
+    line-height: 1.1;
   }
-
-  /* 继续观看卡片 */
-  .continue-card {
-    width: 190px;
-    border-radius: 20px;
-    padding: 8px;
-    background: var(--glass-bg);
-    backdrop-filter: blur(22px) saturate(180%);
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow-sm);
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .continue-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--glass-shadow);
-  }
-  .continue-thumb {
-    height: 112px;
-    border-radius: 14px;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-    padding: 10px;
-  }
-  .continue-thumb::after {
-    content: "";
-    position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.65), transparent 60%);
-  }
-  .continue-thumb span {
-    position: relative; z-index: 2;
-    font-size: 11px; font-weight: 700;
+  .badge-trakt {
+    background: #ed1c24;
     color: #fff;
-    background: rgba(0,0,0,0.42);
-    backdrop-filter: blur(8px);
-    padding: 3px 8px;
-    border-radius: 999px;
+    font-weight: 900;
+    font-size: 9.5px;
+    padding: 2px 5px;
+    border-radius: 3px;
+    line-height: 1.1;
   }
-  .continue-prog {
-    height: 4px;
-    border-radius: 999px;
-    background: rgba(0,0,0,0.08);
-    margin: 8px 2px 8px;
-    overflow: hidden;
+  .badge-douban {
+    background: #00b51d;
+    color: #fff;
+    font-weight: 800;
+    font-size: 10px;
+    width: 17px; height: 17px;
+    border-radius: 4px;
+    display: inline-grid;
+    place-items: center;
+    line-height: 1;
   }
-  .continue-prog i {
-    display: block; height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #0a84ff, #5e5ce6);
+  .icon-tomato, .icon-popcorn {
+    width: 15px; height: 15px;
+    display: inline-block;
+    vertical-align: middle;
   }
-  .continue-info { padding: 0 4px 2px; }
-  .continue-info h4 { font-size: 13.5px; font-weight: 800; margin-bottom: 2px; }
-  .continue-info p { font-size: 11px; color: var(--text-muted); }
 
-  /* 海报横滑卡片（正在热映 / 正在播出 / 电视剧 / 动漫 / 电影 / 综艺） */
-  .poster-card {
-    width: 142px;
-    cursor: pointer;
-    transition: transform 0.2s ease;
+  /* ================= 平台徽章组件 ================= */
+  .platform-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.2px;
+    line-height: 1.3;
+    white-space: nowrap;
   }
-  .poster-card:hover { transform: translateY(-4px); }
-  .poster-card .poster-box {
-    width: 142px;
-    height: 204px;
-    border-radius: 18px;
-    overflow: hidden;
+  .p-tencent { color: #4aa8ff; background: rgba(74,168,255,0.12); }
+  .p-cctv { color: #ff5a5a; background: rgba(255,90,90,0.14); }
+  .p-youku { color: #66b8ff; background: rgba(0, 140, 255, 0.14); }
+  .p-iqiyi { color: #3be278; background: rgba(0, 200, 90, 0.14); }
+  .p-bilibili { color: #ff6b9d; background: rgba(251, 114, 153, 0.15); }
+  .p-tving { color: #ff3b3b; background: rgba(255, 59, 59, 0.15); }
+  .p-kbs { color: #ff7b7b; background: rgba(255, 100, 100, 0.15); }
+  .p-tokyomx { color: #ff8da1; background: rgba(255, 141, 161, 0.15); }
+  .p-marvel { background: #e62429; color: #fff; padding: 1px 6px; }
+  .p-hbo { background: #000; color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+  .p-forbed { background: #fff; color: #000; font-weight: 900; font-size: 8.5px; }
+
+  /* ================= 首页 Hero 双轮播 ================= */
+  .hero {
     position: relative;
-    background: #e5e5ea;
-    border: 1px solid rgba(255,255,255,0.9);
-    box-shadow: var(--glass-shadow-sm);
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 420px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border);
+  }
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    padding: 38px 42px;
     display: flex;
     align-items: flex-end;
-    padding: 10px;
+    opacity: 0;
+    transform: scale(1.02);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+    pointer-events: none;
+    cursor: pointer;
   }
-  .poster-card .poster-box img {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;
-    z-index: 0;
+  .hero-slide.active {
+    position: relative;
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
   }
-  .poster-card .poster-box::after {
-    content: "";
-    position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.68) 0%, transparent 50%);
-    z-index: 1;
+  .hero-slide.hp {
+    background:
+      radial-gradient(circle at 72% 42%, rgba(160, 130, 90, 0.32), transparent 48%),
+      linear-gradient(to top, rgba(9,10,14,0.98) 8%, rgba(9,10,14,0.45) 55%, rgba(9,10,14,0.2)),
+      linear-gradient(120deg, #1f1a17 0%, #2d241c 50%, #161a24 100%);
   }
-  .poster-card .poster-tag {
-    position: relative; z-index: 2;
-    font-size: 11px; font-weight: 800; color: #fff;
-    background: rgba(255,255,255,0.22);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.35);
-    padding: 2px 7px;
-    border-radius: 999px;
+  .hero-slide.wake {
+    background:
+      radial-gradient(circle at 75% 40%, rgba(80, 110, 255, 0.32), transparent 48%),
+      linear-gradient(to top, rgba(9,10,14,0.98) 8%, rgba(9,10,14,0.45) 55%, rgba(9,10,14,0.2)),
+      linear-gradient(125deg, #080e24 0%, #1d2b5c 45%, #382a54 100%);
   }
-  .poster-card h4 {
-    font-size: 14px;
-    font-weight: 800;
-    margin-top: 8px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .hero-art-bg {
+    position: absolute;
+    right: 6%;
+    top: 8%;
+    width: 320px; height: 360px;
+    border-radius: 24px;
+    background: radial-gradient(circle at 50% 38%, rgba(255,225,180,0.22), rgba(40,30,22,0.1) 65%, transparent);
+    filter: blur(4px);
+    pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 130px; opacity: 0.28;
   }
-  .poster-card p {
-    font-size: 11.5px;
-    color: var(--text-muted);
-    margin-top: 2px;
+  .hero-content { position: relative; z-index: 2; max-width: 660px; }
+  .hero-logo-line {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #e5d3a8;
+    margin-bottom: 4px;
   }
+  .hero-title {
+    font-size: 44px; font-weight: 900; letter-spacing: 2px;
+    background: linear-gradient(180deg, #f9e7bf 0%, #c99e52 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+  }
+  .hero-en {
+    font-family: Georgia, serif;
+    font-size: 18px; color: #d6b676; letter-spacing: 1px; margin-bottom: 12px;
+  }
+  .hero-meta {
+    font-size: 13px; color: #d5dae5; font-weight: 600; margin-bottom: 10px;
+  }
+  .hero-desc {
+    font-size: 13.5px; line-height: 1.65; color: #c8cedb;
+    margin: 12px 0 6px;
+  }
+  .hero-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    gap: 7px;
+  }
+  .hero-dots i {
+    width: 8px; height: 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.32);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .hero-dots i.active { background: #fff; width: 20px; }
 
-  /* ============================================================
-     图二风格：播出平台模块（大圆角液态玻璃卡片 + 右侧倾斜海报拼贴）
-     ============================================================ */
-  .platform-row {
+  /* ================= 区块标题 ================= */
+  .section-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 24px 0 12px;
+  }
+  .section-title { font-size: 16px; font-weight: 800; letter-spacing: 0.3px; }
+  .section-arrow { color: var(--sub); font-size: 16px; cursor: pointer; }
+
+  /* ================= 首页单条预览卡片 ================= */
+  .home-preview-card {
     display: flex;
     gap: 16px;
-    overflow-x: auto;
-    padding: 6px 2px 10px;
-  }
-  .platform-card {
-    width: 410px;
-    height: 205px;
-    border-radius: 28px;
-    background: rgba(255, 255, 255, 0.86);
-    backdrop-filter: blur(28px) saturate(190%);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    box-shadow: var(--glass-shadow);
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    padding: 24px 26px;
-    transition: transform 0.22s ease;
-  }
-  .platform-card:hover { transform: translateY(-4px); }
-  .platform-logo-text {
-    position: relative;
-    z-index: 3;
-    font-size: 32px;
-    font-weight: 900;
-    letter-spacing: -0.8px;
-    line-height: 1.05;
-  }
-  .platform-collage {
-    position: absolute;
-    right: -18px;
-    top: -16px;
-    width: 210px;
-    height: 245px;
-    transform: rotate(15deg);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .platform-collage .mini-poster {
-    width: 92px;
-    height: 122px;
+    padding: 14px;
     border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.16);
-    border: 2px solid rgba(255,255,255,0.85);
+    background: #171920;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+    max-width: 720px;
+  }
+  .home-preview-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(77, 208, 225, 0.45);
+  }
+  .preview-thumb {
+    width: 128px;
+    height: 96px;
+    border-radius: 12px;
     position: relative;
-    background: #ddd;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 8px;
   }
-  .platform-collage .mini-poster:nth-child(even) {
-    transform: translateY(26px) translateX(-8px);
+  .preview-thumb.tall {
+    width: 96px;
+    height: 136px;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 15px;
   }
-  .platform-collage .mini-poster img {
-    width: 100%; height: 100%;
-    object-fit: cover;
+  .preview-thumb .time-tag {
+    position: relative;
+    z-index: 2;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(0,0,0,0.45);
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+  .preview-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .preview-body h4 {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+  .preview-body .meta {
+    font-size: 12px;
+    color: var(--sub);
+    margin-bottom: 8px;
+  }
+  .preview-prog {
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.12);
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .preview-prog i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
   }
 
-  /* ============================================================
-     图三：平台详情页（顶部返回 + 3列海报网格 + 标题/日期）
-     ============================================================ */
-  .platform-view {
+  /* ================= 播出平台独立胶囊列表 ================= */
+  .platform-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .platform-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #171920;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  .platform-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(77, 208, 225, 0.5);
+    background: #1f2230;
+  }
+  .platform-item-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #f3f5f9;
+    letter-spacing: 0.2px;
+  }
+  /* Netflix 图标风格 */
+  .logo-nf-n {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 20px;
+    color: #e50914;
+    font-weight: 900;
+    font-size: 18px;
+    line-height: 1;
+    font-family: "Arial Black", Impact, sans-serif;
+  }
+  /* 腾讯视频图标风格 */
+  .logo-tencent-svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .tx-name { color: #ffffff; }
+
+  /* ================= 平台详情弹层（4个模块：电影/电视剧/动漫/综艺） ================= */
+  .platform-overlay {
     position: fixed;
     inset: 0;
-    z-index: 400;
-    background: #faf9fc;
+    z-index: 450;
+    background: #0b0d13;
     overflow-y: auto;
     display: none;
   }
-  .platform-view.show { display: block; animation: fadeIn 0.25s ease; }
-  .subpage-header {
+  .platform-overlay.show { display: block; animation: fadeUp 0.25s ease; }
+  .platform-header {
     position: sticky;
     top: 0;
     z-index: 20;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 14px 18px;
-    background: rgba(250, 249, 252, 0.82);
-    backdrop-filter: blur(22px);
-    border-bottom: 1px solid rgba(0,0,0,0.04);
+    gap: 14px;
+    padding: 14px 28px;
+    background: rgba(11, 13, 19, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
   }
-  .circle-glass-btn {
-    width: 40px; height: 40px;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.95);
-    background: rgba(255,255,255,0.78);
-    backdrop-filter: blur(18px);
-    box-shadow: var(--glass-shadow-sm);
-    display: grid; place-items: center;
-    font-size: 20px; font-weight: 700;
-    color: var(--text);
-    cursor: pointer;
+  .platform-header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 900;
   }
-  .subpage-title {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--text);
-  }
-  .platform-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px 16px;
-    padding: 18px 20px 70px;
-    max-width: 760px;
+  .platform-tabs {
+    display: flex;
+    gap: 10px;
+    padding: 18px 28px 6px;
+    max-width: 1400px;
     margin: 0 auto;
   }
-  .grid-show-item {
+  .platform-tab-btn {
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #171920;
+    color: var(--sub);
+    font-size: 13px;
+    font-weight: 700;
     cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
   }
-  .grid-show-poster {
-    width: 100%;
-    aspect-ratio: 2 / 2.85;
-    border-radius: 16px;
-    overflow: hidden;
-    background: #e5e5ea;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
-    position: relative;
+  .platform-tab-btn.active {
+    background: rgba(77, 208, 225, 0.2);
+    border-color: rgba(77, 208, 225, 0.55);
+    color: #fff;
   }
-  .grid-show-poster img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-  }
-  .grid-show-item h4 {
-    font-size: 14px;
-    font-weight: 800;
-    margin-top: 8px;
-    text-align: center;
-    color: var(--text);
-  }
-  .grid-show-item p {
-    font-size: 12px;
-    color: var(--text-muted);
-    text-align: center;
-    margin-top: 2px;
+  .platform-content {
+    padding: 14px 28px 70px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
   }
 
-  /* ============================================================
-     图四 / 图五：全屏影视详情页（已完结 / 未完结）
-     ============================================================ */
-  .media-detail-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 500;
-    background: #efeff4;
+  /* ================= 兼容样式 ================= */
+  .continue-row, .hot-row { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 6px; }
+  .continue-card { flex: 0 0 240px; border-radius: 14px; overflow: hidden; background: #1e2028; cursor: pointer; }
+  .hot-poster { flex: 0 0 156px; height: 232px; border-radius: 14px; cursor: pointer; display: flex; align-items: flex-end; padding: 12px; }
+
+  .profile-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .env-switch { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
+  .env-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #8b5cf6, #ec4899); display: grid; place-items: center; font-size: 16px; }
+  .edit-btn { padding: 6px 16px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #fff; border: none; font-size: 12px; cursor: pointer; }
+  .week-strip { display: flex; gap: 10px; margin-bottom: 22px; overflow-x: auto; }
+  .week-day-col { flex: 0 0 76px; text-align: center; font-size: 11px; color: var(--sub); }
+  .week-day-col.active { color: #ff6b81; font-weight: 700; }
+  .week-day-col .mini-poster { margin-top: 8px; width: 64px; height: 96px; margin-left: auto; margin-right: auto; border-radius: 8px; background: linear-gradient(160deg, #25321f, #111812); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-size: 9px; color: #ccc; border: 1px solid rgba(255,255,255,0.08); }
+  .home-row-cards { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 24px; }
+  .mini-card { flex: 0 0 112px; cursor: pointer; }
+  .mini-card .cover { width: 112px; height: 158px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; text-align: center; padding: 8px; border: 1px solid rgba(255,255,255,0.08); }
+  .mini-card h5 { font-size: 12px; font-weight: 600; margin-top: 6px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-card p { font-size: 10px; color: var(--muted); text-align: center; }
+
+  .history-top-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .hist-stat-card { background: linear-gradient(155deg, #201b24 0%, #17181f 55%, #13151b 100%); border: 1px solid rgba(255,255,255,0.07); border-radius: 18px; padding: 18px 20px; min-height: 176px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+  .hist-card-head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; color: #eef1f6; }
+  .hist-card-head span:last-child { font-size: 12px; font-weight: 500; color: #b2b8c4; }
+  .hist-big-hours { font-size: 26px; font-weight: 800; letter-spacing: -0.3px; margin-top: 8px; }
+  .hist-big-hours small { font-size: 12px; font-weight: 500; color: #9aa2b1; margin-left: 4px; }
+  .hist-count-line { font-size: 13.5px; font-weight: 800; color: #eef1f6; margin-top: 4px; }
+  .hist-count-line small { font-size: 12px; font-weight: 500; color: #9aa2b1; margin-left: 4px; }
+  .hist-dots-track { display: flex; gap: 5px; align-items: center; flex: 1; margin-right: 12px; }
+  .hist-dots-track i { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.16); }
+  .hist-time-labels { display: flex; justify-content: space-between; font-size: 10px; color: #7c8492; margin-top: 6px; }
+  .hist-week-bars { display: flex; gap: 10px; margin-top: 10px; }
+  .hist-week-bars .bar-col { flex: 1; text-align: center; font-size: 10px; color: #7c8492; }
+  .hist-week-bars .bar-col i { display: block; height: 4px; border-radius: 4px; background: rgba(255,255,255,0.14); margin-bottom: 6px; }
+  .hist-spark-wrap { position: relative; height: 56px; margin-top: 2px; }
+  .hist-spark-wrap svg { width: 100%; height: 100%; overflow: visible; }
+  .hist-spark-labels { display: flex; justify-content: space-between; font-size: 10px; color: #7c8492; margin-top: 2px; }
+
+  .history-main-panel { background: #15171d; border: 1px solid rgba(255,255,255,0.07); border-radius: 20px; padding: 22px 26px 28px; }
+  .history-main-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .history-month-select { font-size: 19px; font-weight: 800; color: #f3f5f9; display: flex; align-items: center; gap: 6px; }
+  .history-month-arrows { display: flex; gap: 18px; color: #707888; font-size: 18px; cursor: pointer; }
+  .history-panel-body { display: grid; grid-template-columns: 470px 1fr; gap: 36px; align-items: start; }
+  .hist-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .hist-cal-cell { aspect-ratio: 1 / 1.15; border-radius: 8px; background: #1b1d24; position: relative; padding: 5px 6px; font-size: 11px; color: #707888; cursor: pointer; overflow: hidden; display: flex; align-items: flex-start; justify-content: flex-start; transition: all 0.15s; }
+  .hist-cal-cell:hover { background: #242732; }
+  .hist-cal-cell.empty { background: transparent; cursor: default; }
+  .hist-cal-cell.selected { border: 2px solid #ffffff; background: linear-gradient(180deg, #2d303a 0%, #1c1e26 100%); color: #fff; font-weight: 700; }
+  .hist-cal-cell .plus-badge { position: absolute; right: 3px; bottom: 3px; background: rgba(15, 16, 20, 0.88); color: #fff; font-size: 9.5px; font-weight: 700; padding: 1px 4px; border-radius: 4px; }
+  .hist-cal-cell .thumb-fill { position: absolute; inset: 0; display: flex; align-items: flex-start; padding: 5px 6px; font-weight: 700; color: #fff; font-size: 11px; }
+  .hist-cal-cell .thumb-fill.red-poster { background: linear-gradient(160deg, rgba(180,20,20,0.85), rgba(40,8,8,0.92)), repeating-linear-gradient(135deg, rgba(255,255,255,0.14) 0 2px, transparent 2px 8px); }
+  .hist-cal-cell .thumb-fill.green-poster { background: radial-gradient(circle at 70% 65%, #c8b568 0%, #4c6b3c 45%, #1d261c 100%); }
+  .hist-day-detail h4 { font-size: 14px; font-weight: 800; color: #eef1f6; margin-bottom: 16px; }
+  .hist-media-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .hist-media-poster { width: 38px; height: 54px; border-radius: 6px; background: #23262f; flex-shrink: 0; overflow: hidden; display: grid; place-items: center; font-size: 10px; color: #9aa2b1; }
+  .hist-media-poster.red { background: linear-gradient(155deg, #8f1818, #360808); }
+  .hist-media-mid { flex: 1; min-width: 0; }
+  .hist-media-mid h5 { font-size: 15px; font-weight: 800; color: #f3f5f9; margin-bottom: 3px; }
+  .hist-media-mid p { font-size: 11.5px; color: #9aa2b1; }
+  .hist-media-hours { font-size: 13px; font-weight: 700; color: #9aa2b1; }
+
+  .weekly-header { text-align: center; font-size: 15px; font-weight: 700; margin: 12px 0 22px; }
+  .schedule-group { display: grid; grid-template-columns: 90px 1fr; gap: 16px; margin-bottom: 16px; align-items: start; }
+  .sched-date { text-align: right; padding-top: 8px; }
+  .sched-date strong { display: block; font-size: 15px; }
+  .sched-date span { font-size: 11px; color: var(--muted); }
+  .sched-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .sched-card { display: flex; gap: 14px; padding: 12px 14px; border-radius: 14px; background: rgba(42, 34, 44, 0.72); border: 1px solid var(--border); cursor: pointer; }
+  .sched-poster { width: 58px; height: 80px; border-radius: 8px; background: linear-gradient(145deg, #2a2f42, #1a1e2b); display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
+  .sched-info { flex: 1; min-width: 0; }
+  .sched-info-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .sched-info h4 { font-size: 14px; font-weight: 700; }
+  .sched-info .meta { font-size: 11px; color: var(--muted); margin: 2px 0 10px; }
+  .sched-prog { height: 3px; background: rgba(255,255,255,0.12); border-radius: 3px; margin-bottom: 8px; overflow: hidden; }
+  .sched-prog i { display: block; height: 100%; background: #fff; }
+  .sched-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: #d5dae5; }
+
+  .watching-list-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .watching-row-card { display: flex; gap: 16px; padding: 14px; border-radius: 16px; background: rgba(40, 38, 52, 0.56); border: 1px solid var(--border); cursor: pointer; }
+  .watching-thumb { width: 150px; height: 90px; border-radius: 10px; position: relative; flex-shrink: 0; display: flex; align-items: flex-end; padding: 8px; overflow: hidden; }
+  .watching-thumb .pct { font-size: 11px; font-weight: 700; color: #fff; }
+  .watching-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .watching-body h4 { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .watching-body .ago { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+  .watching-body .ep-line { font-size: 12px; color: #cfd5e2; display: flex; justify-content: space-between; }
+
+  .want-list-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .want-item-card { display: flex; gap: 14px; padding: 14px; border-radius: 16px; background: rgba(28, 30, 40, 0.72); border: 1px solid var(--border); cursor: pointer; }
+  .want-poster { width: 76px; height: 108px; border-radius: 10px; flex-shrink: 0; display: grid; place-items: center; font-weight: 900; font-size: 15px; text-align: center; padding: 6px; }
+  .want-info { flex: 1; min-width: 0; }
+  .want-info-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .want-info h4 { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .want-info .meta { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+  .want-info .desc { font-size: 12px; color: #b8bfcc; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px; }
+
+  /* ================= 全屏详情页 ================= */
+  .detail-overlay {
+    position: fixed; inset: 0; z-index: 500;
+    background: #0b0d13;
     overflow-y: auto;
     display: none;
   }
-  .media-detail-overlay.show { display: block; animation: fadeIn 0.25s ease; }
-
-  .md-hero {
+  .detail-overlay.show { display: block; animation: fadeUp 0.28s ease; }
+  .detail-hero {
     position: relative;
-    min-height: 460px;
-    padding: 18px 20px 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    min-height: 520px;
+    padding: 24px 42px 36px;
+    display: flex; flex-direction: column; justify-content: space-between;
     background-size: cover;
     background-position: center;
   }
-  .md-hero::before {
-    content: "";
-    position: absolute; inset: 0;
-    background: linear-gradient(to bottom, rgba(255,255,255,0.15) 0%, rgba(110,115,125,0.52) 55%, #8e929c 100%);
+  .detail-hero::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, #0b0d13 4%, rgba(11,13,19,0.55) 48%, rgba(11,13,19,0.25) 100%);
   }
-  .md-top {
-    position: relative;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-  }
-  .md-poster-center {
-    position: relative;
-    z-index: 3;
-    width: 148px;
-    height: 214px;
-    margin: 14px auto 10px;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 16px 36px rgba(0,0,0,0.35);
-    border: 2px solid rgba(255,255,255,0.65);
-    background: #222;
-  }
-  .md-poster-center img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-  }
-  .md-meta-center {
-    position: relative;
-    z-index: 3;
-    text-align: center;
-    color: #fff;
-    font-size: 13.5px;
-    font-weight: 700;
-    text-shadow: 0 1px 4px rgba(0,0,0,0.45);
-    margin-bottom: 14px;
-  }
-  .md-actions-row {
-    position: relative;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    max-width: 720px;
-    margin: 0 auto 16px;
-    width: 100%;
-  }
-  .md-play-pill {
-    flex: 1;
-    height: 46px;
-    border-radius: 999px;
-    background: rgba(235, 235, 240, 0.78);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255,255,255,0.75);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: 15px;
-    font-weight: 800;
-    color: var(--text);
-    cursor: pointer;
-  }
-  .md-icon-pill {
-    height: 46px;
-    padding: 0 16px;
-    border-radius: 999px;
-    background: rgba(235, 235, 240, 0.72);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255,255,255,0.75);
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 17px;
-    color: #1c1c1e;
-    cursor: pointer;
-  }
-  .md-circle-more {
-    width: 46px; height: 46px;
-    border-radius: 50%;
-    background: rgba(235, 235, 240, 0.72);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255,255,255,0.75);
+  .detail-top-bar { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; }
+  .back-circle {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #fff; font-size: 20px; cursor: pointer;
     display: grid; place-items: center;
-    font-size: 18px;
-    cursor: pointer;
+    backdrop-filter: blur(10px);
   }
-
-  .md-desc-wrap {
-    position: relative;
-    z-index: 3;
-    max-width: 720px;
-    margin: 0 auto 8px;
-    padding: 0 6px;
-    font-size: 13.5px;
-    line-height: 1.6;
-    color: #f4f5f8;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.35);
-  }
-  .md-ratings-wrap {
-    position: relative;
-    z-index: 3;
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 10px;
-  }
-
-  /* 详情下半部分列表区 */
-  .md-body {
-    background: #8e929c;
-    padding: 8px 18px 80px;
-    min-height: 320px;
-  }
-  .md-inner {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-  .season-heading {
-    font-size: 20px;
-    font-weight: 800;
-    color: #fff;
-    margin: 10px 0 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-  }
-  .broadcast-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 16px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255,255,255,0.22);
-    color: #fff;
-    font-size: 13.5px;
-    font-weight: 700;
-    margin-bottom: 14px;
-    cursor: pointer;
-  }
-  .broadcast-banner .right-status {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 14px;
-    font-weight: 800;
-  }
-
-  .episode-row {
-    display: flex;
-    gap: 14px;
-    overflow-x: auto;
-    padding-bottom: 12px;
-  }
-  .episode-card {
-    width: 230px;
-    flex-shrink: 0;
-    cursor: pointer;
-  }
-  .episode-thumb {
-    width: 230px;
-    height: 136px;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 2.5px solid rgba(255,255,255,0.85);
-    background: #555;
-    position: relative;
-  }
-  .episode-thumb img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-  }
-  .episode-info {
-    margin-top: 8px;
-    color: #fff;
-  }
-  .episode-info .date {
-    font-size: 11.5px;
-    color: rgba(255,255,255,0.78);
-  }
-  .episode-info .ep-meta {
-    font-size: 12px;
-    color: rgba(255,255,255,0.88);
-    margin: 2px 0 3px;
-  }
-  .episode-info h5 {
-    font-size: 15px;
-    font-weight: 800;
-    margin-bottom: 4px;
-  }
-  .episode-info p {
-    font-size: 12px;
-    line-height: 1.45;
-    color: rgba(255,255,255,0.75);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  /* 已完结底部集数分组胶囊（图四：1·100 / 101·200 / 201·300 / 301→|） */
-  .episode-range-pills {
-    display: flex;
-    gap: 10px;
-    overflow-x: auto;
-    margin-top: 18px;
-    padding-bottom: 6px;
-  }
-  .range-pill {
-    padding: 10px 18px;
-    border-radius: 999px;
-    background: rgba(28, 28, 30, 0.42);
-    color: #fff;
-    font-size: 13.5px;
-    font-weight: 800;
-    white-space: nowrap;
-    cursor: pointer;
-    border: 1px solid rgba(255,255,255,0.14);
-  }
-  .range-pill.active {
-    background: #3a3a3c;
-    border-color: rgba(255,255,255,0.35);
-  }
-
-  /* ============================================================
-     图六：播出日历弹窗（iOS 液态玻璃白卡）
-     状态：
-     1. 有更新：深灰水墨胶囊 + 下方集数范围（如 16日 1-4、22日 5、29日 6）
-     2. 今天：绿色小圆点（28日）
-     3. 无更新：普通数字（30日）
-     ============================================================ */
-  .cal-modal-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 700;
-    background: rgba(20, 22, 30, 0.45);
-    backdrop-filter: blur(12px);
-    display: grid;
-    place-items: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease;
-    padding: 16px;
-  }
-  .cal-modal-overlay.show {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .cal-sheet {
-    width: min(440px, 95vw);
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(30px) saturate(190%);
-    border: 1px solid rgba(255,255,255,1);
-    border-radius: 28px;
-    padding: 20px 20px 16px;
-    box-shadow: 0 24px 70px rgba(0,0,0,0.28);
-  }
-  .cal-sheet-top {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-  }
-  .cal-sheet-poster {
-    width: 82px;
-    height: 114px;
-    border-radius: 14px;
-    overflow: hidden;
-    flex-shrink: 0;
-    background: #ddd;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.14);
-  }
-  .cal-sheet-poster img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-  }
-  .cal-sheet-meta { flex: 1; min-width: 0; }
-  .cal-sheet-title-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .cal-sheet-title-row h3 {
-    font-size: 18px;
-    font-weight: 900;
-    color: #111;
-  }
-  .cal-sheet-sub {
-    font-size: 12.5px;
-    color: var(--text-sub);
-    margin: 4px 0 6px;
-  }
-  .cal-sheet-desc {
-    font-size: 12px;
-    color: var(--text-muted);
-    line-height: 1.45;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    margin-bottom: 6px;
-  }
-  .cal-sheet-score {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: #1c1c1e;
-  }
-
-  .cal-divider {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 18px 0 14px;
-    color: #1c1c1e;
-    font-size: 17px;
-    font-weight: 900;
-  }
-  .cal-divider::before,
-  .cal-divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: rgba(0,0,0,0.1);
-  }
-
-  .cal-weekdays {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    text-align: center;
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 10px;
-    font-weight: 600;
-  }
-  .cal-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    row-gap: 8px;
-    text-align: center;
-  }
-  .cal-cell {
-    min-height: 46px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding-top: 3px;
-    font-size: 15px;
-    font-weight: 800;
-    color: #1c1c1e;
-    position: relative;
-  }
-  .cal-cell .num-wrap {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 32px;
-    height: 26px;
-    border-radius: 8px;
-    padding: 0 6px;
-  }
-  /* 状态1：有更新（深灰水墨胶囊底） */
-  .cal-cell.has-update .num-wrap {
-    background: #6d6d72;
-    color: #ffffff;
-    font-weight: 900;
-  }
-  .cal-cell.has-update .ep-range {
-    font-size: 10.5px;
-    font-weight: 800;
-    color: #6e6e73;
-    margin-top: 2px;
-  }
-  /* 状态2：今天（绿点） */
-  .cal-cell.is-today .today-dot {
-    position: absolute;
-    top: 1px;
-    right: -4px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #34c759;
-  }
-
-  .cal-sheet-footer {
-    margin-top: 18px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(0,0,0,0.06);
-  }
-  .cal-rex-line {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 12px;
-  }
-  .cal-footer-btns {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .cal-left-pill {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 10px 18px;
-    border-radius: 999px;
-    background: #f2f2f7;
-    border: 1px solid rgba(255,255,255,0.9);
-    font-size: 17px;
-  }
-  .cal-left-pill span { cursor: pointer; }
-  .cal-unsub-btn {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #ff3b30;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 6px 8px;
-  }
-  .cal-done-btn {
-    padding: 10px 24px;
-    border-radius: 999px;
-    border: none;
-    background: #ffffff;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-    font-size: 14px;
-    font-weight: 800;
-    color: #1c1c1e;
-    cursor: pointer;
-  }
-
-  /* 评分小标 */
-  .ratings-row {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+  .detail-hero-bottom {
+    position: relative; z-index: 2;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
     flex-wrap: wrap;
-    font-size: 12px;
-    font-weight: 700;
   }
-  .badge-imdb { background: #f5c518; color: #000; font-weight: 900; font-size: 10px; padding: 2px 5px; border-radius: 4px; }
-  .badge-tmdb { background: linear-gradient(90deg,#01b4e4,#90cea1); color: #081018; font-weight: 900; font-size: 9px; padding: 2px 5px; border-radius: 4px; }
-  .badge-trakt { background: #ed1c24; color: #fff; font-weight: 900; font-size: 9.5px; padding: 2px 5px; border-radius: 4px; }
-  .badge-douban { background: #00b51d; color: #fff; font-weight: 800; font-size: 10px; width: 17px; height: 17px; border-radius: 4px; display: inline-grid; place-items: center; }
-
-  /* 腾讯视频小标 */
-  .tx-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #333;
+  .detail-left { max-width: 760px; }
+  .detail-logo-title { font-size: 34px; font-weight: 900; line-height: 1.15; margin-bottom: 10px; text-shadow: 0 4px 18px rgba(0,0,0,0.6); }
+  .detail-logo-sub { font-size: 14px; font-weight: 800; letter-spacing: 1px; color: #f0c96e; margin-bottom: 6px; }
+  .detail-meta-line { font-size: 13px; color: #d5dae5; font-weight: 600; margin-bottom: 10px; }
+  .detail-desc { font-size: 13.5px; line-height: 1.7; color: #d0d6e2; margin-top: 10px; }
+  .detail-right { display: flex; flex-direction: row; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .res-pill-btn {
+    padding: 11px 28px; border-radius: 999px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #fff; font-size: 13.5px; font-weight: 700;
+    cursor: pointer; backdrop-filter: blur(12px);
+    transition: all 0.2s; white-space: nowrap;
   }
+  .res-pill-btn:hover { background: rgba(77,208,225,0.28); border-color: var(--accent); }
+  .res-pill-btn.status-finished { background: rgba(76, 175, 122, 0.22); border-color: rgba(76, 175, 122, 0.55); color: #9be7b8; }
+  .res-pill-btn.status-ongoing { background: rgba(77, 208, 225, 0.2); border-color: rgba(77, 208, 225, 0.55); color: #9cecf6; }
 
-  /* Toast */
-  .toast {
-    position: fixed;
-    left: 50%;
-    bottom: 28px;
-    transform: translate(-50%, 16px);
-    z-index: 950;
-    background: rgba(28, 28, 30, 0.88);
-    backdrop-filter: blur(18px);
-    color: #fff;
-    padding: 10px 20px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
+  .detail-body-section { padding: 0 42px 60px; max-width: 1400px; margin: 0 auto; }
+  .season-bar { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; margin-bottom: 14px; cursor: pointer; }
+  .broadcast-box {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px; border-radius: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    font-size: 12.5px; color: #cfd6e3;
+    margin-bottom: 18px;
+    cursor: pointer;
+  }
+  .episode-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 10px; }
+  .episode-card { flex: 0 0 220px; cursor: pointer; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,0.04); border: 1px solid var(--border); }
+  .episode-thumb { height: 124px; position: relative; display: grid; place-items: center; font-size: 13px; color: rgba(255,255,255,0.75); }
+  .episode-meta { padding: 10px 12px; }
+  .episode-meta .d { font-size: 11px; color: var(--muted); }
+  .episode-meta h5 { font-size: 13px; font-weight: 700; margin: 3px 0 5px; }
+  .episode-meta p { font-size: 11px; color: #9aa3b2; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .series-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 12px; }
+  .series-card { flex: 0 0 230px; cursor: pointer; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,0.04); border: 1px solid var(--border); }
+  .series-card.active { border: 2px solid #fff; }
+  .series-art { height: 130px; position: relative; display: grid; place-items: center; padding: 10px; font-weight: 800; font-size: 13px; text-align: center; }
+  .series-meta { padding: 10px 12px; }
+  .series-meta h5 { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .series-meta .d { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+  .series-meta p { font-size: 11px; color: #9aa3b2; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* ================= 倾斜电影票根 ================= */
+  .ticket-overlay {
+    position: fixed; inset: 0; z-index: 900;
+    display: grid; place-items: center;
+    background: rgba(5, 7, 12, 0.72);
+    backdrop-filter: blur(8px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .ticket-overlay.show { opacity: 1; pointer-events: auto; }
+  .ticket-stub {
+    width: 430px;
+    padding: 18px 20px 16px;
+    border-radius: 14px;
+    background: linear-gradient(150deg, #16242b 0%, #1b262e 55%, #121a20 100%);
+    border: 1px solid rgba(255,255,255,0.22);
+    box-shadow: 0 26px 60px rgba(0,0,0,0.78);
+    transform: translateY(-90px) rotate(-11deg) scale(0.9);
     opacity: 0;
-    pointer-events: none;
+    transition: transform 0.55s cubic-bezier(0.2, 1.15, 0.35, 1), opacity 0.4s;
+    position: relative;
+    display: flex;
+    gap: 16px;
+  }
+  .ticket-overlay.show .ticket-stub { transform: translateY(0) rotate(-11deg) scale(1); opacity: 1; }
+  .ticket-poster {
+    width: 88px; height: 124px; border-radius: 8px;
+    flex-shrink: 0; overflow: hidden; position: relative;
+    border: 1px solid rgba(255,255,255,0.18);
+    display: flex; align-items: flex-end; padding: 6px;
+    font-size: 11px; font-weight: 900; line-height: 1.2; color: #fff;
+  }
+  .ticket-poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.75), transparent 55%); }
+  .ticket-poster span { position: relative; z-index: 2; text-shadow: 0 1px 4px #000; }
+  .ticket-main { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .ticket-stub h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 5px; }
+  .ticket-stub p { font-size: 11.5px; color: #b8c2cf; line-height: 1.42; margin-bottom: 6px; }
+  .ticket-stub .date-line { font-size: 11.5px; color: #d6dde8; margin-bottom: 6px; font-weight: 600; }
+  .ticket-barcode { margin-top: 8px; height: 22px; background: repeating-linear-gradient(90deg, #d8e0eb 0 2px, transparent 2px 5px, #d8e0eb 5px 7px, transparent 7px 11px); opacity: 0.85; }
+
+  /* ================= 追剧日历弹窗 ================= */
+  .cal-modal-overlay {
+    position: fixed; inset: 0; z-index: 850;
+    background: rgba(5, 7, 12, 0.72);
+    backdrop-filter: blur(10px);
+    display: grid; place-items: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .cal-modal-overlay.show { opacity: 1; pointer-events: auto; }
+  .cal-modal-card {
+    width: min(520px, 92vw);
+    background: rgba(44, 46, 54, 0.94);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 22px;
+    padding: 22px 24px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+  }
+  .cal-modal-top { display: flex; gap: 16px; margin-bottom: 14px; }
+  .cal-modal-poster { width: 84px; height: 116px; border-radius: 10px; background: linear-gradient(135deg, #27405a, #1a2638); display: grid; place-items: center; font-size: 26px; flex-shrink: 0; font-weight: 800; }
+  .cal-modal-info h3 { font-size: 15px; font-weight: 800; line-height: 1.35; margin-bottom: 6px; }
+  .cal-modal-info .sub { font-size: 12px; color: #b8c0ce; margin-bottom: 6px; }
+  .cal-modal-info .desc { font-size: 11.5px; color: #9aa3b2; line-height: 1.45; margin-bottom: 8px; }
+  .cal-divider { height: 1px; background: rgba(255,255,255,0.12); margin: 10px 0 16px; }
+  .cal-month-title { text-align: center; font-size: 15px; font-weight: 800; margin-bottom: 14px; }
+  .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; color: #9aa3b2; margin-bottom: 8px; }
+  .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px 4px; text-align: center; }
+  .cal-day-pill { padding: 4px 0 6px; border-radius: 8px; cursor: pointer; font-size: 13px; position: relative; }
+  .cal-day-pill.has-ep { background: rgba(255,255,255,0.55); color: #111; font-weight: 800; }
+  .cal-day-pill.has-ep small { display: block; font-size: 10px; color: #222; font-weight: 700; margin-top: 2px; }
+  .cal-day-pill.today-dot::after { content: ""; display: block; width: 4px; height: 4px; border-radius: 50%; background: #4ade80; margin: 3px auto 0; }
+  .cal-modal-footer { display: flex; justify-content: flex-end; align-items: center; margin-top: 20px; }
+  .cal-unsub-btn {
+    padding: 9px 24px; border-radius: 999px;
+    background: rgba(255, 92, 92, 0.16);
+    border: 1px solid rgba(255, 92, 92, 0.42);
+    color: #ff9a9a; font-weight: 700; font-size: 13px; cursor: pointer;
+    backdrop-filter: blur(10px); transition: all 0.2s; font-family: inherit;
+  }
+  .cal-unsub-btn:hover { background: rgba(255, 92, 92, 0.28); }
+  .cal-unsub-btn:disabled { opacity: 0.45; cursor: default; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 28px;
+    transform: translate(-50%, 16px);
+    z-index: 960;
+    background: rgba(18, 22, 30, 0.95);
+    border: 1px solid rgba(77,208,225,0.35);
+    color: #fff; padding: 10px 20px; border-radius: 999px;
+    font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none;
     transition: all 0.25s ease;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  @media (max-width: 720px) {
-    .topbar { padding: 10px 14px; }
-    .nav-pill { display: none; }
-    .platform-card { width: 330px; height: 180px; }
-    .platform-logo-text { font-size: 26px; }
+  @media (max-width: 980px) {
+    .history-top-grid, .history-panel-body, .watching-list-grid, .want-list-grid, .sched-cards {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 </head>
 <body>
 
-<!-- 顶部液态玻璃导航 -->
+<!-- ================= 顶部胶囊导航 ================= -->
 <header class="topbar">
-  <div class="brand">
-    <div class="brand-icon">追</div>
-    <span>追剧日历</span>
-  </div>
-  <nav class="nav-pill">
-    <button class="nav-btn active" data-page="home">主页</button>
-    <button class="nav-btn" data-page="schedule">追剧日历</button>
+  <div class="nav-pill">
+    <button class="nav-icon-btn" title="侧栏">◧</button>
+    <button class="nav-btn active" data-page="home">发现</button>
+    <button class="nav-btn" data-page="profile">我的</button>
+    <button class="nav-btn" data-page="watching">在看</button>
     <button class="nav-btn" data-page="want">待看</button>
-  </nav>
-  <button class="nav-right-btn" onclick="scrollToSection('platformSection')">播出平台</button>
+    <button class="nav-btn" data-page="calendar">日历</button>
+    <button class="nav-btn" data-page="history">历史</button>
+    <button class="nav-icon-btn" title="搜索">🔍</button>
+  </div>
 </header>
 
 <main class="container">
-  <!-- ================= 主页 ================= -->
+
+  <!-- ================= 页面1：发现/首页 ================= -->
   <section class="page active" id="page-home">
+    <!-- 轮播（保持不动） -->
+    <div class="hero" id="homeHero">
+      <div class="hero-slide hp active" data-slide="0" onclick="openDetail('哈利波特')">
+        <div class="hero-art-bg">⚡</div>
+        <div class="hero-content">
+          <div class="hero-logo-line"><span>HBO ORIGINAL</span></div>
+          <div class="hero-title">哈利波特</div>
+          <div class="hero-en">Harry Potter</div>
+          <div class="hero-meta">科幻奇幻 动作冒险 · 2026-12-25</div>
+          <div class="ratings-row" id="heroRatings1"></div>
+          <p class="hero-desc">
+            「哈利·波特」少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。
+          </p>
+        </div>
+      </div>
 
-    <!-- 1. 继续观看 -->
-    <div class="section-head" style="margin-top:6px;">
-      <div class="section-title">继续观看</div>
-      <div class="section-more" onclick="showToast('已查看全部观看记录')">全部 ›</div>
+      <div class="hero-slide wake" data-slide="1" onclick="openDetail('一觉醒来')">
+        <div class="hero-art-bg">🚀</div>
+        <div class="hero-content">
+          <div class="hero-logo-line"><span>TOKYO MX</span></div>
+          <div class="hero-title">一觉醒来</div>
+          <div class="hero-en">最强装备与太空船</div>
+          <div class="hero-meta">科幻奇幻 冒险 · 2026-10-04 · 13集</div>
+          <div class="ratings-row" id="heroRatings2"></div>
+          <p class="hero-desc">
+            身为上班族的佐藤孝弘某天醒来，发现自己身处平时最爱玩的 SF 游戏世界里，还坐在搭载最强装备的宇宙飞船驾驶舱里。
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-dots" id="heroDots" onclick="event.stopPropagation()">
+        <i class="active" onclick="goHeroSlide(0)"></i>
+        <i onclick="goHeroSlide(1)"></i>
+      </div>
     </div>
-    <div class="h-scroll no-scrollbar" id="rowContinue"></div>
 
-    <!-- 2. 正在热映（电影） -->
+    <!-- 1. 继续观看（保持不动） -->
     <div class="section-head">
-      <div class="section-title">正在热映（电影）</div>
-      <div class="section-more">更多 ›</div>
+      <div class="section-title">继续观看</div>
+      <div class="section-arrow">›</div>
     </div>
-    <div class="h-scroll no-scrollbar" id="rowHotMovies"></div>
+    <div class="home-preview-card" onclick="openDetail('尚公主')">
+      <div class="preview-thumb" style="background:linear-gradient(135deg,#5b3a2e,#2a1814);">
+        <span class="time-tag">看到 04:51</span>
+      </div>
+      <div class="preview-body">
+        <h4>尚公主</h4>
+        <div class="meta">第1季 · 第1集 · 腾讯视频 · 2个月前</div>
+        <div class="preview-prog"><i style="width:10.6%"></i></div>
+        <div class="ratings-row">
+          <span class="rating-item"><span class="badge-imdb">IMDb</span>7.3</span>
+          <span class="rating-item"><span class="badge-tmdb">TMDB</span>6.9</span>
+          <span class="rating-item"><span class="badge-trakt">Trakt</span>8.0</span>
+        </div>
+      </div>
+    </div>
 
-    <!-- 3. 正在播出 -->
+    <!-- 2. 正在热映（仅电影类） -->
+    <div class="section-head">
+      <div class="section-title">正在热映</div>
+      <div class="section-arrow">›</div>
+    </div>
+    <div id="homeHotMoviesWrap"></div>
+
+    <!-- 3. 正在播出（仅电视剧、动漫、综艺类） -->
     <div class="section-head">
       <div class="section-title">正在播出</div>
-      <div class="section-more">更多 ›</div>
+      <div class="section-arrow">›</div>
     </div>
-    <div class="h-scroll no-scrollbar" id="rowOnAir"></div>
+    <div id="homeOnAirWrap"></div>
 
-    <!-- 4. 播出平台（图二风格） -->
-    <div class="section-head" id="platformSection">
+    <!-- 4. 播出平台（已改：去标题文案 + 独立图标名称排列） -->
+    <div class="section-head">
       <div class="section-title">播出平台</div>
-      <div class="section-more">主流流媒体 ›</div>
+      <div class="section-arrow">›</div>
     </div>
-    <div class="platform-row no-scrollbar" id="rowPlatforms"></div>
+    <div class="platform-list" id="homePlatformList"></div>
 
-    <!-- 5. 电视剧 -->
+    <!-- 5. 电视剧（保持不动） -->
     <div class="section-head">
       <div class="section-title">电视剧</div>
-      <div class="section-more">更多 ›</div>
+      <div class="section-arrow">›</div>
     </div>
-    <div class="h-scroll no-scrollbar" id="rowTv"></div>
+    <div class="home-preview-card" onclick="openDetail('心诉')">
+      <div class="preview-thumb" style="background:linear-gradient(135deg,#23374d,#101822);">
+        <span class="time-tag">CCTV-8</span>
+      </div>
+      <div class="preview-body">
+        <h4>心诉</h4>
+        <div class="meta" id="homeTvMeta">2026 · 剧情 / 悬疑 · 12-28 集24/30</div>
+        <div class="ratings-row">
+          <span class="rating-item"><span class="badge-imdb">IMDb</span>9.5</span>
+          <span class="rating-item"><span class="badge-trakt">Trakt</span>8.0</span>
+        </div>
+      </div>
+    </div>
 
-    <!-- 6. 动漫 -->
+    <!-- 6. 动漫（保持不动） -->
     <div class="section-head">
       <div class="section-title">动漫</div>
-      <div class="section-more">更多 ›</div>
+      <div class="section-arrow">›</div>
     </div>
-    <div class="h-scroll no-scrollbar" id="rowAnime"></div>
+    <div class="home-preview-card" onclick="openDetail('仙逆')">
+      <div class="preview-thumb" style="background:linear-gradient(135deg,#252b6e,#121538);">
+        <span class="time-tag">腾讯视频</span>
+      </div>
+      <div class="preview-body">
+        <h4>仙逆</h4>
+        <div class="meta">2023 · 动画 / 奇幻 / 修真 · 腾讯视频</div>
+        <div class="ratings-row">
+          <span class="rating-item"><span class="badge-imdb">IMDb</span>8.4</span>
+          <span class="rating-item"><span class="badge-tmdb">TMDB</span>8.1</span>
+          <span class="rating-item"><span class="badge-trakt">Trakt</span>8.6</span>
+          <span class="rating-item"><span class="badge-douban">豆</span>9.2</span>
+        </div>
+      </div>
+    </div>
 
-    <!-- 7. 电影 -->
+    <!-- 7. 电影（保持不动） -->
     <div class="section-head">
       <div class="section-title">电影</div>
-      <div class="section-more">更多 ›</div>
+      <div class="section-arrow">›</div>
     </div>
-    <div class="h-scroll no-scrollbar" id="rowMovies"></div>
+    <div class="home-preview-card" onclick="openDetail('希望')">
+      <div class="preview-thumb tall" style="background:linear-gradient(160deg,#2c4d66,#101822);">
+        希望
+      </div>
+      <div class="preview-body">
+        <h4>希望</h4>
+        <div class="meta">2026 · 科幻 / 惊悚 · FORBED FILMS</div>
+        <div class="ratings-row">
+          <span class="rating-item"><span class="badge-imdb">IMDb</span>7.4</span>
+          <span class="rating-item"><span class="badge-tmdb">TMDB</span>7.2</span>
+        </div>
+      </div>
+    </div>
 
-    <!-- 8. 综艺 -->
+    <!-- 8. 综艺（保持不动） -->
     <div class="section-head">
       <div class="section-title">综艺</div>
-      <div class="section-more">更多 ›</div>
+      <div class="section-arrow">›</div>
     </div>
-    <div class="h-scroll no-scrollbar" id="rowVariety"></div>
-
+    <div class="home-preview-card" onclick="openDetail('晨间神话')">
+      <div class="preview-thumb" style="background:linear-gradient(135deg,#5b4229,#23190f);">
+        <span class="time-tag">NETFLIX</span>
+      </div>
+      <div class="preview-body">
+        <h4>晨间神话</h4>
+        <div class="meta">2026 · 脱口秀 / 综艺 · Netflix</div>
+        <div class="ratings-row">
+          <span class="rating-item"><span class="badge-tmdb">TMDB</span>8.1</span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- ================= 追剧日历页 ================= -->
-  <section class="page" id="page-schedule">
-    <div class="section-head">
-      <div class="section-title">我的追剧日历</div>
+  <!-- ================= 页面2：我的 ================= -->
+  <section class="page" id="page-profile">
+    <div class="profile-top">
+      <div class="env-switch">
+        <div class="env-avatar">🎬</div>
+        <span>默认环境 ⌄</span>
+      </div>
+      <button class="edit-btn">编辑</button>
     </div>
-    <div id="scheduleList" style="display:grid;gap:12px;"></div>
+    <div class="week-strip" id="profileWeekStrip"></div>
+    <div class="section-head"><div class="section-title">在看 3 ›</div></div>
+    <div class="home-row-cards" id="profileWatchingRow"></div>
+    <div class="section-head"><div class="section-title">待看 42 ›</div></div>
+    <div class="home-row-cards" id="profileWantRow"></div>
+    <div class="history-top-grid">
+      <div class="hist-stat-card">
+        <div class="hist-card-head"><span>今天</span><span>2026年12月28日</span></div>
+        <div>
+          <div class="hist-big-hours">0.0<small>小时</small></div>
+          <div class="hist-count-line">0<small>部电影</small></div>
+          <div class="hist-count-line">0<small>集剧</small></div>
+        </div>
+        <div>
+          <div class="hist-dots-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="hist-time-labels"><span>00:00</span><span>12:00</span><span>24:00</span></div>
+        </div>
+      </div>
+      <div class="hist-stat-card">
+        <div class="hist-card-head"><span>本周观看</span><span>2026年12月27日-1月2日</span></div>
+        <div>
+          <div class="hist-big-hours">0.0<small>小时</small></div>
+          <div class="hist-count-line">0<small>部电影</small></div>
+          <div class="hist-count-line">0<small>集剧</small></div>
+        </div>
+        <div class="hist-week-bars"><div class="bar-col"><i></i>周日</div><div class="bar-col"><i></i>周一</div><div class="bar-col"><i></i>周二</div><div class="bar-col"><i></i>周三</div><div class="bar-col"><i></i>周四</div><div class="bar-col"><i></i>周五</div><div class="bar-col"><i></i>周六</div></div>
+      </div>
+      <div class="hist-stat-card">
+        <div class="hist-card-head"><span>最近 30 天</span><span>活跃 3 天</span></div>
+        <div>
+          <div class="hist-big-hours">40.9<small>小时</small></div>
+          <div class="hist-count-line">1<small>部电影</small></div>
+          <div class="hist-count-line">60<small>集剧</small></div>
+        </div>
+        <div>
+          <div class="hist-spark-wrap">
+            <svg viewBox="0 0 240 56" preserveAspectRatio="none">
+              <defs><filter id="pinkGlow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
+              <path d="M0 50 L150 50 C166 50, 174 8, 182 8 C190 8, 196 50, 212 50 L240 50" fill="none" stroke="#ec5f95" stroke-width="2" filter="url(#pinkGlow)" />
+            </svg>
+          </div>
+          <div class="hist-spark-labels"><span>30天前</span><span>15天前</span><span>今天</span></div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- ================= 待看页 ================= -->
+  <!-- ================= 页面3：在看 ================= -->
+  <section class="page" id="page-watching">
+    <div class="weekly-header">在看</div>
+    <div class="watching-list-grid" id="watchingListGrid"></div>
+  </section>
+
+  <!-- ================= 页面4：待看 ================= -->
   <section class="page" id="page-want">
-    <div class="section-head">
-      <div class="section-title">我的待看</div>
+    <div class="weekly-header">待看</div>
+    <div class="want-list-grid" id="wantListGrid"></div>
+  </section>
+
+  <!-- ================= 页面5：追剧周历 ================= -->
+  <section class="page" id="page-calendar">
+    <div class="weekly-header">上周 · 12月20日–12月26日 / 本周排期</div>
+    <div id="weeklyScheduleList"></div>
+  </section>
+
+  <!-- ================= 页面6：历史 ================= -->
+  <section class="page" id="page-history">
+    <div class="history-top-grid">
+      <div class="hist-stat-card">
+        <div class="hist-card-head"><span>今天</span><span>2026年12月28日</span></div>
+        <div>
+          <div class="hist-big-hours">0.0<small>小时</small></div>
+          <div class="hist-count-line">0<small>部电影</small></div>
+          <div class="hist-count-line">0<small>集剧</small></div>
+        </div>
+        <div>
+          <div class="hist-dots-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="hist-time-labels"><span>00:00</span><span>12:00</span><span>24:00</span></div>
+        </div>
+      </div>
+      <div class="hist-stat-card">
+        <div class="hist-card-head"><span>本周观看</span><span>2026年12月27日-1月2日</span></div>
+        <div>
+          <div class="hist-big-hours">0.0<small>小时</small></div>
+          <div class="hist-count-line">0<small>部电影</small></div>
+          <div class="hist-count-line">0<small>集剧</small></div>
+        </div>
+        <div class="hist-week-bars"><div class="bar-col"><i></i>周日</div><div class="bar-col"><i></i>周一</div><div class="bar-col"><i></i>周二</div><div class="bar-col"><i></i>周三</div><div class="bar-col"><i></i>周四</div><div class="bar-col"><i></i>周五</div><div class="bar-col"><i></i>周六</div></div>
+      </div>
+      <div class="hist-stat-card">
+        <div class="hist-card-head"><span>最近 30 天</span><span>活跃 3 天</span></div>
+        <div>
+          <div class="hist-big-hours">40.9<small>小时</small></div>
+          <div class="hist-count-line">1<small>部电影</small></div>
+          <div class="hist-count-line">60<small>集剧</small></div>
+        </div>
+        <div>
+          <div class="hist-spark-wrap">
+            <svg viewBox="0 0 240 56" preserveAspectRatio="none">
+              <path d="M0 50 L150 50 C166 50, 174 8, 182 8 C190 8, 196 50, 212 50 L240 50" fill="none" stroke="#ec5f95" stroke-width="2" filter="url(#pinkGlow)" />
+            </svg>
+          </div>
+          <div class="hist-spark-labels"><span>30天前</span><span>15天前</span><span>今天</span></div>
+        </div>
+      </div>
     </div>
-    <div id="wantList" style="display:grid;gap:12px;"></div>
+    <div class="history-main-panel">
+      <div class="history-main-head">
+        <div class="history-month-select">2026年12月 <span style="font-size:14px;color:#9aa2b1;">⌄</span></div>
+        <div class="history-month-arrows"><span>‹</span><span>›</span></div>
+      </div>
+      <div class="history-panel-body">
+        <div class="hist-cal-grid" id="histCalGrid"></div>
+        <div class="hist-day-detail" id="histDayDetail"></div>
+      </div>
+    </div>
   </section>
 </main>
 
-<!-- ================= 图三：播出平台详情页 ================= -->
-<div class="platform-view" id="platformView">
-  <div class="subpage-header">
-    <button class="circle-glass-btn" onclick="closePlatformView()">‹</button>
-    <div class="subpage-title" id="platformViewTitle">Netflix</div>
-    <button class="circle-glass-btn" onclick="showToast('更多操作')">•••</button>
+<!-- ================= 播出平台详情弹层 ================= -->
+<div class="platform-overlay" id="platformOverlay">
+  <div class="platform-header">
+    <button class="back-circle" onclick="closePlatformOverlay()">‹</button>
+    <div class="platform-header-title" id="platformHeaderTitle"></div>
   </div>
-  <div class="platform-grid" id="platformGrid"></div>
+  <div class="platform-tabs" id="platformTabs"></div>
+  <div class="platform-content" id="platformContent"></div>
 </div>
 
-<!-- ================= 图四 / 图五：影视详情页 ================= -->
-<div class="media-detail-overlay" id="mediaDetailOverlay">
-  <div class="md-hero" id="mdHero">
-    <div class="md-top">
-      <button class="circle-glass-btn" onclick="closeMediaDetail()">‹</button>
+<!-- ================= 全屏详情页 ================= -->
+<div class="detail-overlay" id="detailOverlay">
+  <div class="detail-hero" id="detailHero">
+    <div class="detail-top-bar">
+      <button class="back-circle" onclick="closeDetail()">‹</button>
     </div>
-    <div class="md-poster-center" id="mdPoster"></div>
-    <div class="md-meta-center" id="mdMeta"></div>
-    <div class="md-actions-row">
-      <button class="md-play-pill" onclick="showToast('已开始播放')">✳ 正在加载</button>
-      <div class="md-icon-pill">
-        <span onclick="addCurrentToWant()" title="加入待看">⊞</span>
-        <span title="收藏">♡</span>
+    <div class="detail-hero-bottom">
+      <div class="detail-left">
+        <div class="detail-logo-sub" id="detailSubLogo"></div>
+        <div class="detail-logo-title" id="detailMainTitle"></div>
+        <div class="detail-meta-line" id="detailMetaLine"></div>
+        <div class="ratings-row" id="detailRatingsRow"></div>
+        <p class="detail-desc" id="detailFullDesc"></p>
       </div>
-      <button class="md-circle-more" onclick="showToast('更多选项')">•••</button>
+      <div class="detail-right">
+        <button class="res-pill-btn" id="detailStatusBtn" onclick="handleStatusAction()"></button>
+        <button class="res-pill-btn" onclick="addToWantFromDetail()">待看</button>
+      </div>
     </div>
-    <div class="md-desc-wrap" id="mdDesc"></div>
-    <div class="md-ratings-wrap" id="mdRatings"></div>
   </div>
 
-  <div class="md-body">
-    <div class="md-inner" id="mdBodyInner"></div>
+  <div class="detail-body-section" id="detailBodySection"></div>
+</div>
+
+<!-- ================= 倾斜电影票根 ================= -->
+<div class="ticket-overlay" id="ticketOverlay">
+  <div class="ticket-stub">
+    <div class="ticket-poster" id="ticketPoster"><span id="ticketPosterText">海报</span></div>
+    <div class="ticket-main">
+      <div>
+        <h3 id="ticketTitle">复仇者联盟5</h3>
+        <p id="ticketDesc">来自三个截然不同宇宙、深受喜爱的英雄们，被命运推向一场生死对决。</p>
+        <div class="date-line" id="ticketDate">2026-12-16 上映 · 已加入追剧日历</div>
+      </div>
+      <div>
+        <div class="ratings-row" id="ticketRatings"></div>
+        <div class="ticket-barcode"></div>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- ================= 图六：播出日历弹窗 ================= -->
+<!-- ================= 追剧日历弹窗 ================= -->
 <div class="cal-modal-overlay" id="calModalOverlay">
-  <div class="cal-sheet">
-    <div class="cal-sheet-top">
-      <div class="cal-sheet-poster" id="calSheetPoster"></div>
-      <div class="cal-sheet-meta">
-        <div class="cal-sheet-title-row">
-          <h3 id="calSheetTitle"></h3>
-          <span id="calSheetPlatform"></span>
-        </div>
-        <div class="cal-sheet-sub" id="calSheetSub"></div>
-        <div class="cal-sheet-desc" id="calSheetDesc"></div>
-        <div class="cal-sheet-score" id="calSheetScore"></div>
+  <div class="cal-modal-card" onclick="event.stopPropagation()">
+    <div class="cal-modal-top">
+      <div class="cal-modal-poster" id="calModalPoster">🚀</div>
+      <div class="cal-modal-info">
+        <h3 id="calModalTitle"></h3>
+        <div class="sub" id="calModalSub"></div>
+        <div class="desc" id="calModalDesc"></div>
+        <div class="ratings-row" id="calModalRatings"></div>
       </div>
     </div>
-
-    <div class="cal-divider" id="calSheetMonth">2026年12月</div>
+    <div class="cal-divider"></div>
+    <div class="cal-month-title" id="calModalMonthTitle">2026年12月</div>
     <div class="cal-weekdays">
       <span>周日</span><span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span>
     </div>
-    <div class="cal-grid" id="calSheetGrid"></div>
-
-    <div class="cal-sheet-footer">
-      <div class="cal-rex-line">
-        <span>⊞</span>
-        <span>Rex</span>
-      </div>
-      <div class="cal-footer-btns">
-        <div class="cal-left-pill">
-          <span onclick="showToast('已分享排期')">📤</span>
-          <span onclick="unsubscribeCurrentShow()" style="color:#ff3b30;">🗑️</span>
-        </div>
-        <button class="cal-unsub-btn" onclick="unsubscribeCurrentShow()">取消订阅</button>
-        <button class="cal-done-btn" onclick="closeCalModal()">完成</button>
-      </div>
+    <div class="cal-days" id="calModalDays"></div>
+    <div class="cal-modal-footer">
+      <button class="cal-unsub-btn" id="calUnsubBtn" onclick="unsubscribeCurrentShow()">取消订阅</button>
     </div>
   </div>
 </div>
 
-<!-- Toast -->
 <div class="toast" id="toast"></div>
 
 <script>
 /* ============================================================
-   工具函数
+   工具函数 & 中国大陆时间校准
    ============================================================ */
 function showToast(msg) {
   const t = document.getElementById('toast');
+  if (!t) return;
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.classList.remove('show'), 2000);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
 }
 
-function scrollToSection(id) {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+function pad2(n) { return String(n).padStart(2, '0'); }
+
+function getChinaDateParts() {
+  try {
+    const real = new Date();
+    const partsArr = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Shanghai',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).formatToParts(real);
+    const parts = {};
+    partsArr.forEach(p => { parts[p.type] = p.value; });
+
+    if (Number(parts.year) === 2026) {
+      return {
+        year: parts.year,
+        month: parts.month,
+        day: parts.day,
+        hour: parts.hour === '24' ? '00' : parts.hour,
+        minute: parts.minute,
+        dateKey: `${parts.year}-${parts.month}-${parts.day}`
+      };
+    }
+  } catch (e) { /* ignore */ }
+
+  return {
+    year: '2026',
+    month: '12',
+    day: '28',
+    hour: '00',
+    minute: '41',
+    dateKey: '2026-12-28'
+  };
 }
 
-/* 图片代理：优先 /api/tmdb?img=...，onerror 自动回退渐变 */
-function imgUrl(path) {
-  if (!path) return '';
-  if (path.startsWith('http') || path.startsWith('/api/')) return path;
-  return `/api/tmdb?img=${encodeURIComponent(path)}`;
+function parseDateUTC(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return Date.UTC(y, m - 1, d);
 }
-
-/* 评分栏 HTML */
-function renderRatings(r) {
-  if (!r) return '';
-  const parts = [];
-  if (r.imdb) parts.push(`<span class="rating-item"><span class="badge-imdb">IMDb</span> ${r.imdb}</span>`);
-  if (r.tmdb) parts.push(`<span class="rating-item"><span class="badge-tmdb">TMDB</span> ${r.tmdb}</span>`);
-  if (r.trakt) parts.push(`<span class="rating-item"><span class="badge-trakt">Trakt</span> ${r.trakt}</span>`);
-  if (r.douban) parts.push(`<span class="rating-item"><span class="badge-douban">豆</span> ${r.douban}</span>`);
-  return parts.join('');
+function addDaysUTC(dateStr, days) {
+  const dt = new Date(parseDateUTC(dateStr) + days * 86400000);
+  return `${dt.getUTCFullYear()}-${pad2(dt.getUTCMonth() + 1)}-${pad2(dt.getUTCDate())}`;
 }
-
-function tencentLogoHTML() {
-  return `<span class="tx-badge">
-    <svg width="16" height="16" viewBox="0 0 24 24">
-      <path d="M4.2 5.4C4.2 4.1 5.6 3.3 6.7 4L12.2 7.5L8 14.5L4.2 9.8V5.4Z" fill="#00a4ff"/>
-      <path d="M12.2 7.5L17.4 4.6C18.6 3.9 20 4.8 20 6.2V9.2L13.6 13L12.2 7.5Z" fill="#00d95f"/>
-      <path d="M13.6 13L20 9.2V16.8C20 18.3 18.4 19.2 17.1 18.5L11.2 15.2L13.6 13Z" fill="#ff7a00"/>
-    </svg>
-    腾讯视频
-  </span>`;
+function diffDaysUTC(startStr, endStr) {
+  return Math.floor((parseDateUTC(endStr) - parseDateUTC(startStr)) / 86400000);
+}
+function getWeekdayUTC(dateStr) {
+  return new Date(parseDateUTC(dateStr)).getUTCDay();
 }
 
 /* ============================================================
-   全量数据（严格对齐截图内容）
+   评分与平台徽章
    ============================================================ */
-const SHOWS = {
-  // 图四：已完结《刑事侦查局》
-  '刑事侦查局': {
-    id: '刑事侦查局',
-    platform: 'Netflix',
-    title: '刑事侦查局',
-    dateText: '1998年1月21日 · 印度 · 1,547集',
-    desc: '「刑事侦查局」刑事侦缉处的敬业团队致力于破解孟买最棘手、最复杂的案件，为此甘愿顶着巨大的风险。',
-    ratings: { imdb: '7.1', tmdb: '5.4', trakt: '7.3', douban: '8.2' },
-    poster: '/w500/gCid1.jpg',
-    backdrop: '/w1280/gCid1b.jpg',
-    fallbackBg: 'linear-gradient(150deg,#6d8fb5,#c8d8e8 45%,#7d8794)',
-    finished: true,
-    season: '第1季',
-    totalEpisodes: 1547,
-    episodeRanges: ['1 · 100', '101 · 200', '201 · 300', '301 · →|'],
+function renderRatingsHTML(r) {
+  if (!r) return '';
+  const parts = [];
+  if (r.imdb) parts.push(`<span class="rating-item"><span class="badge-imdb">IMDb</span>${r.imdb}</span>`);
+  if (r.tmdb) parts.push(`<span class="rating-item"><span class="badge-tmdb">TMDB</span>${r.tmdb}</span>`);
+  if (r.trakt) parts.push(`<span class="rating-item"><span class="badge-trakt">Trakt</span>${r.trakt}</span>`);
+  if (r.rt !== undefined) {
+    const color = r.rt < 60 ? '#4caf50' : '#fa3c3c';
+    parts.push(`<span class="rating-item">
+      <svg class="icon-tomato" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8" fill="${color}"/><path d="M12 6c1-2 3-3 5-2-1 2-3 3-5 2z" fill="#2e7d32"/></svg>
+      ${r.rt}%
+    </span>`);
+  }
+  if (r.popcorn !== undefined) {
+    parts.push(`<span class="rating-item">
+      <svg class="icon-popcorn" viewBox="0 0 24 24"><path d="M5 9h14l-1.5 11h-11L5 9z" fill="#e53935"/><path d="M6 9c0-2 2-2.5 3-1.5 0-2 2.5-2.5 3.5-1 1-1.5 3.5-1 3.5 1 1-1 3-.5 3 1.5H6z" fill="#ffe082"/></svg>
+      ${r.popcorn}%
+    </span>`);
+  }
+  if (r.douban) parts.push(`<span class="rating-item"><span class="badge-douban">豆</span>${r.douban}</span>`);
+  return parts.join('');
+}
+
+function platformBadgeHTML(p) {
+  if (!p) return '';
+  const map = {
+    '腾讯视频': '<span class="platform-badge p-tencent">▶ 腾讯视频</span>',
+    'CCTV-8': '<span class="platform-badge p-cctv">CCTV 8 电视剧</span>',
+    'YOUKU': '<span class="platform-badge p-youku">▶ YOUKU</span>',
+    'iQIYI': '<span class="platform-badge p-iqiyi">iQIYI 爱奇艺</span>',
+    'bilibili': '<span class="platform-badge p-bilibili">📺 bilibili</span>',
+    'TVING': '<span class="platform-badge p-tving">TVING</span>',
+    'KBS2': '<span class="platform-badge p-kbs">KBS 2</span>',
+    'TOKYO MX': '<span class="platform-badge p-tokyomx">TOKYO MX</span>',
+    'MARVEL STUDIOS': '<span class="platform-badge p-marvel">MARVEL STUDIOS</span>',
+    'HBO ORIGINAL': '<span class="platform-badge p-hbo">HBO ORIGINAL</span>',
+    'FORBED FILMS': '<span class="platform-badge p-forbed">FORBED FILMS</span>',
+  };
+  return map[p] || `<span class="platform-badge p-tencent">${p}</span>`;
+}
+
+/* ============================================================
+   平台图标生成器（独立排列风格：图标 + 影视名称）
+   ============================================================ */
+function renderPlatformLogoHTML(platformId) {
+  switch (platformId) {
+    case 'Netflix':
+      return `<span class="logo-nf-n">N</span><span class="platform-item-name" style="color:#e50914;">Netflix</span>`;
+    case '腾讯视频':
+      return `
+        <svg class="logo-tencent-svg" viewBox="0 0 24 24" fill="none">
+          <path d="M4.2 5.4C4.2 4.1 5.6 3.3 6.7 4L12.2 7.5L8 14.5L4.2 9.8V5.4Z" fill="#00a4ff"/>
+          <path d="M12.2 7.5L17.4 4.6C18.6 3.9 20 4.8 20 6.2V9.2L13.6 13L12.2 7.5Z" fill="#00d95f"/>
+          <path d="M13.6 13L20 9.2V16.8C20 18.3 18.4 19.2 17.1 18.5L11.2 15.2L13.6 13Z" fill="#ff7a00"/>
+        </svg>
+        <span class="platform-item-name tx-name">腾讯视频</span>`;
+    case 'iQIYI':
+      return `<span style="font-size:14px;font-weight:900;color:#00be06;letter-spacing:-0.3px;">iQIYI</span><span class="platform-item-name">爱奇艺</span>`;
+    case 'YOUKU':
+      return `
+        <svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 5L10.5 12L4 19V5Z" fill="#ff6a00"/><path d="M12 5L18.5 12L12 19V5Z" fill="#00a0ff"/></svg>
+        <span class="platform-item-name" style="color:#3fa9ff;">优酷</span>`;
+    case 'bilibili':
+      return `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="3.2" stroke="#fb7299" stroke-width="1.8"/><path d="M8 3.5L10.5 6M16 3.5L13.5 6" stroke="#fb7299" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="12" r="1.3" fill="#fb7299"/><circle cx="15" cy="12" r="1.3" fill="#fb7299"/></svg>
+        <span class="platform-item-name" style="color:#fb7299;">哔哩哔哩</span>`;
+    case 'Disney+':
+      return `<span style="font-size:14px;font-weight:900;color:#6fa8ff;">Disney+</span>`;
+    default:
+      return `<span class="platform-item-name">${platformId}</span>`;
+  }
+}
+
+/* ============================================================
+   平台数据 & 4个子模块（电影/电视剧/动漫/综艺）
+   ============================================================ */
+const PLATFORM_CATEGORIES = [
+  { key: 'movie', label: '电影' },
+  { key: 'tv', label: '电视剧' },
+  { key: 'anime', label: '动漫' },
+  { key: 'variety', label: '综艺' }
+];
+
+/* 每个平台下各分类对应的影视条目（引用 DB 中的 id） */
+const PLATFORM_SHOWS = {
+  'Netflix': {
+    movie: ['希望', 'Netflix电影示例'],
+    tv: ['怪奇物语', '身价'],
+    anime: ['Netflix动漫示例'],
+    variety: ['晨间神话']
+  },
+  '腾讯视频': {
+    movie: ['腾讯电影示例'],
+    tv: ['新聊斋', '尚公主', '心诉'],
+    anime: ['仙逆', '一觉醒来'],
+    variety: ['腾讯综艺示例']
+  },
+  'iQIYI': {
+    movie: ['爱奇艺电影示例'],
+    tv: ['折月亮', '心诉'],
+    anime: ['爱奇艺动漫示例'],
+    variety: ['爱奇艺综艺示例']
+  },
+  'YOUKU': {
+    movie: ['优酷电影示例'],
+    tv: ['十万狂花入梦来', '无可替代'],
+    anime: ['优酷动漫示例'],
+    variety: ['优酷综艺示例']
+  },
+  'bilibili': {
+    movie: ['B站电影示例'],
+    tv: ['镇魂街'],
+    anime: ['镇魂街', '仙逆'],
+    variety: ['B站综艺示例']
+  },
+  'Disney+': {
+    movie: ['复仇者联盟5'],
+    tv: ['哈利波特'],
+    anime: ['Disney动漫示例'],
+    variety: ['Disney综艺示例']
+  }
+};
+
+/* ============================================================
+   数据库（保持原有条目 + 补充平台分类占位条目）
+   ============================================================ */
+const DB = {
+  '哈利波特': {
+    id: '哈利波特', category: 'tv', platform: 'Disney+', subLogo: 'HBO ORIGINAL', title: '哈利波特 Harry Potter',
+    meta: '科幻奇幻 动作冒险 · 2026-12-25',
+    bg: 'linear-gradient(120deg, #231b15 0%, #3a2a1c 45%, #121620 100%)',
+    posterBg: 'linear-gradient(155deg, #3b2c1e, #120f0c)',
+    ratings: { imdb: '8.1', tmdb: '7.2', trakt: '8.8', rt: 83, popcorn: 76 },
+    desc: '「哈利·波特」少年哈利·波特进入霍格沃茨魔法学校，在魔法世界结识伙伴、学习魔法，并逐渐发现自己的身世与黑魔王伏地魔之间的联系。成长过程中，他与朋友们共同面对接连而来的危险与挑战。',
+    type: 'tv', season: '第1季',
+    finished: false, totalEpisodes: 8,
+    airStartDate: '2026-12-25',
+    updateMode: 'weekly', epsPerUpdate: 2, updateWeekday: 5,
     episodes: [
-      { date: '1998-01-21', ep: '第1集', dur: '21分钟', title: '第 1 集', desc: '孟买刑事侦缉处接到紧急报案，团队迅速展开现场勘查。', color: '#3b4d63' },
-      { date: '1998-01-28', ep: '第2集', dur: '22分钟', title: '第 2 集', desc: '关键证人出现，案件线索指向意想不到的方向。', color: '#4d3b63' }
+      { ep: '第1集', date: '2026-12-25', dur: 58, title: '大难不死的男孩', desc: '十一岁生日那天，哈利收到霍格沃茨魔法学校的录取通知书。', color: '#1f2a38' },
+      { ep: '第2集', date: '2026-12-25', dur: 55, title: '九又四分之三站台', desc: '哈利在罗恩一家的帮助下穿过站台，登上霍格沃茨特快列车。', color: '#2c2036' },
     ]
   },
-
-  // 图五 & 图六：未完结《雪中悍刀行》
-  '雪中悍刀行': {
-    id: '雪中悍刀行',
-    platform: '腾讯视频',
-    title: '雪中悍刀行',
-    dateText: '2026年12月17日 · 中国大陆 · 30集',
-    desc: '「雪中悍刀行」三年六千里苦旅，天下第一纨绔徐凤年重返北凉。面对父亲徐骁，他明白这把北凉刀终归要握在自己手中。这一次，仆从老黄以命为...',
-    ratings: { tmdb: '9.0', douban: '8.8' },
-    poster: '/w500/xz1.jpg',
-    backdrop: '/w1280/xz1b.jpg',
-    fallbackBg: 'linear-gradient(145deg,#2d261c,#7d6336 50%,#1b1814)',
-    finished: false,
-    season: '第1季',
-    totalEpisodes: 30,
-    // 图六日历更新安排：16日更新1-4，22日更新5，29日更新6；28日今天带绿点；30日无更新
-    scheduleMonth: '2026-12',
-    scheduleMap: {
-      '2026-12-16': '1-4',
-      '2026-12-22': '5',
-      '2026-12-29': '6'
+  '一觉醒来': {
+    id: '一觉醒来', category: 'anime', platform: '腾讯视频', subLogo: 'TOKYO MX',
+    title: '一觉醒来就有了最强装备跟太空船，决定以自家独栋建筑为目标当佣兵自由过活',
+    meta: '2026年10月4日 · 日本 · 13 集',
+    bg: 'linear-gradient(125deg, #080e24 0%, #1d2b5c 45%, #382a54 100%)',
+    posterBg: 'linear-gradient(155deg, #234e8c, #141b38)',
+    ratings: { imdb: '6.8', tmdb: '7.3', trakt: '7.6' },
+    desc: '「一觉醒来就有了最强装备跟太空船，决定以自家独栋建筑为目标当佣兵自由过活」身为上班族的佐藤孝弘每天都过着无趣又劳累的生活。然而某天醒来时，他发现自己身处平时最爱玩的 SF 游戏世界里...',
+    type: 'tv', season: '第1季',
+    finished: true, totalEpisodes: 13, airStartDate: '2026-10-04',
+    customScheduleMap: {
+      '2026-10-04': '1',
+      '2026-10-11': '2-3',
+      '2026-10-18': '4-5',
+      '2026-10-25': '6-7',
+      '2026-11-01': '8-9',
+      '2026-11-08': '10-11',
+      '2026-11-15': '12-13'
     },
     episodes: [
-      { date: '2026-12-17', ep: '第1集', dur: '29分钟', title: '人屠', desc: '春秋乱世，徐骁尚是锦州校尉，艰难借兵起家；吴家剑冢的吴素认定徐骁，离开...', color: '#324459' },
-      { date: '2026-12-17', ep: '第2集', dur: '31分钟', title: '血染妃子坟', desc: '继续铺陈上代恩怨，隋斜谷道出白衣案后是先帝与元本溪的算计，徐家功高...', color: '#263445' }
+      { ep: '第1集', date: '2026-10-04', dur: 24, title: '第一次的太空殖民地', desc: '上班族佐藤孝弘过着无聊的日子，一觉醒来，眼前是一片和SF游戏一模一样的宇宙。', color: '#1b2b4a' },
+      { ep: '第2集', date: '2026-10-11', dur: 24, title: '少女米米', desc: '西罗来到贸易殖民地塔门普莱姆，在第三区救下了被恶徒袭击的少女米米。', color: '#2c3524' },
+      { ep: '第3集', date: '2026-10-11', dur: 24, title: '艾尔玛', desc: '米米在克里希那号上开始了新生活，琢磨着自己作为船员能做什么。', color: '#3a2c3f' },
+    ]
+  },
+  '复仇者联盟5': {
+    id: '复仇者联盟5', category: 'movie', platform: 'Disney+', subLogo: 'MARVEL STUDIOS',
+    title: '复仇者联盟5：末日降临 AVENGERS DOOMSDAY',
+    meta: '2026年12月16日 · 美国 · 2小时45分钟',
+    bg: 'linear-gradient(120deg, #2b1a12 0%, #4a2c1c 45%, #16141c 100%)',
+    posterBg: 'linear-gradient(155deg, #b52a22, #1d1210)',
+    ratings: { imdb: '6.7', tmdb: '6.6', trakt: '7.2', rt: 39, popcorn: 80 },
+    desc: '「复仇者联盟5」来自三个截然不同宇宙、深受喜爱的英雄们，被命运推向一场生死对决，并共同面对前所未见、足以威胁万物存亡的终极危机。',
+    type: 'movie', date: '2026-12-16 上映', finished: true, totalEpisodes: 1,
+    series: [
+      { title: '复仇者联盟 5', date: '2026-12-16', desc: '来自三个截然不同宇宙、深受喜爱的英雄们，被命运推向一场生死对决...', color: '#263145', active: true },
+      { title: '复仇者联盟 6', date: '2027-12-15 · 未播出', desc: '漫威电影宇宙第六阶段即将上映的电影，也是多元宇宙传奇的结局。', color: '#121212' },
+    ]
+  },
+  '新聊斋': {
+    id: '新聊斋', category: 'tv', platform: '腾讯视频', subLogo: '腾讯视频', title: '新聊斋',
+    meta: '2026 · 剧情 / 科幻奇幻', bg: 'linear-gradient(120deg, #10201c 0%, #1b322b 50%, #11151c 100%)',
+    posterBg: 'linear-gradient(155deg, #245247, #0f1c19)',
+    ratings: { imdb: '9.1', tmdb: '7.8', trakt: '7.9' },
+    desc: '市井民间，奇诡异现。人妖神鬼通世故，花木鸟兽皆有灵。人有妖性，妖生人心。',
+    type: 'tv', season: '第1季',
+    finished: false, totalEpisodes: 40, airStartDate: '2026-12-13', updateMode: 'daily', epsPerUpdate: 2,
+    episodes: [
+      { ep: '第31/32集', date: '2026-12-28', dur: 45, title: '陆判换心', desc: '阴司判官与人世书生结缘，改写命数。', color: '#234036' }
+    ]
+  },
+  '心诉': {
+    id: '心诉', category: 'tv', platform: 'CCTV-8', subLogo: 'CCTV 8 电视剧', title: '心诉',
+    meta: '2026 · 剧情 / 悬疑', bg: 'linear-gradient(120deg, #14202c 0%, #223548 50%, #101319 100%)',
+    posterBg: 'linear-gradient(155deg, #2d445e, #111822)',
+    ratings: { imdb: '9.5', trakt: '8.0' },
+    desc: '冷静理智的检察官徐如林在一次庭审中重逢了昔日徒弟罗迅，已经成为律师的罗迅与师父针锋相对，成了一对知己知彼的敌手。',
+    type: 'tv', season: '第1季',
+    finished: false, totalEpisodes: 30, airStartDate: '2026-12-17', updateMode: 'daily', epsPerUpdate: 2,
+    episodes: [
+      { ep: '第23/24集', date: '2026-12-28', dur: 45, title: '关键证词', desc: '罗迅找到新的突破口，徐如林沉着应对。', color: '#274158' }
+    ]
+  },
+  '尚公主': {
+    id: '尚公主', category: 'tv', platform: '腾讯视频', subLogo: '腾讯视频', title: '尚公主', meta: '2026 · 剧情',
+    bg: 'linear-gradient(120deg, #2e1d18 0%, #472b23 50%, #161212 100%)',
+    posterBg: 'linear-gradient(155deg, #6e382c, #1c0f0c)',
+    ratings: { imdb: '7.3', tmdb: '6.9', trakt: '8.0' },
+    desc: '不甘命运的天家嫡女暮晚摇与智谋无双的寒门才俊言尚携手共筑清平天下的故事。',
+    type: 'tv', season: '第1季',
+    finished: false, totalEpisodes: 16, airStartDate: '2026-12-28', updateMode: 'weekly', epsPerUpdate: 1, updateWeekday: 1,
+    episodes: []
+  },
+  '希望': {
+    id: '希望', category: 'movie', platform: 'Netflix', subLogo: 'FORBED FILMS', title: '希望', meta: '2026 · 科幻 / 惊悚',
+    bg: 'linear-gradient(120deg, #152430 0%, #223a4c 50%, #11151b 100%)',
+    posterBg: 'linear-gradient(155deg, #2c4d66, #101822)',
+    ratings: { imdb: '7.4', tmdb: '7.2' },
+    desc: '宁静小镇突发异象，警探驱车调查真相。',
+    type: 'movie', date: '2026', finished: true, totalEpisodes: 1, airStartDate: '2026-10-10'
+  },
+  '仙逆': {
+    id: '仙逆', category: 'anime', platform: '腾讯视频', subLogo: '腾讯视频', title: '仙逆', meta: '2023 · 动画 / 奇幻 / 修真',
+    bg: 'linear-gradient(120deg, #151b38 0%, #252f66 50%, #10121c 100%)',
+    posterBg: 'linear-gradient(155deg, #273380, #10142e)',
+    ratings: { imdb: '8.4', tmdb: '8.1', trakt: '8.6', douban: '9.2' },
+    desc: '平凡的少年王林，以坚韧的心智踏入仙途，在残酷的修真世界中逆天改命。',
+    type: 'tv', platform: '腾讯视频', season: '第1季',
+    finished: false, totalEpisodes: 200, airStartDate: '2026-12-20', updateMode: 'weekly', epsPerUpdate: 1, updateWeekday: 0,
+    customAired: 2,
+    episodes: []
+  },
+  '晨间神话': {
+    id: '晨间神话', category: 'variety', platform: 'Netflix', subLogo: 'Netflix', title: '晨间神话',
+    meta: '2026 · 脱口秀 / 综艺 · Netflix',
+    bg: 'linear-gradient(120deg, #3a2a18 0%, #5b4229 50%, #1a140d 100%)',
+    posterBg: 'linear-gradient(155deg, #6e4e2e, #20160c)',
+    ratings: { tmdb: '8.1' },
+    desc: '由 Rhett & Link 主持的晨间奇幻综艺脱口秀。',
+    type: 'tv', platform: 'Netflix', season: '第1季',
+    finished: false, totalEpisodes: 12, airStartDate: '2026-12-01', updateMode: 'weekly', epsPerUpdate: 1, updateWeekday: 3,
+    episodes: []
+  },
+  '身价': {
+    id: '身价', category: 'tv', platform: 'Netflix', subLogo: 'TVING', title: '身价', meta: '2022 · 剧情 / 犯罪',
+    bg: 'linear-gradient(120deg, #181a22 0%, #282b38 50%, #101116 100%)',
+    posterBg: 'linear-gradient(155deg, #303548, #101219)',
+    ratings: { imdb: '6.6', tmdb: '7.0', trakt: '6.6' },
+    desc: '该剧翻拍自李聪贤导演的同名短篇惊悚电影。',
+    type: 'tv', platform: 'Netflix', season: '第1季', finished: true, totalEpisodes: 6, airStartDate: '2022-10-21',
+    episodes: []
+  },
+  '怪奇物语': {
+    id: '怪奇物语', category: 'tv', platform: 'Netflix', subLogo: 'Netflix', title: '怪奇物语', meta: '2016 · 科幻 / 悬疑',
+    bg: 'linear-gradient(120deg, #3a1218 0%, #5e1f28 50%, #180b0d 100%)',
+    posterBg: 'linear-gradient(155deg, #6b1f28, #1c080b)',
+    ratings: { imdb: '8.7', tmdb: '8.5', trakt: '8.8' },
+    desc: '霍金斯小镇异象再起，少年团迎来最终决战。',
+    type: 'tv', platform: 'Netflix', season: '第1季', finished: false, totalEpisodes: 10, airStartDate: '2026-12-20', updateMode: 'weekly', epsPerUpdate: 1, updateWeekday: 4,
+    episodes: []
+  },
+  '折月亮': {
+    id: '折月亮', category: 'tv', platform: 'iQIYI', subLogo: 'iQIYI 爱奇艺', title: '折月亮', meta: '2026 · 剧情',
+    bg: 'linear-gradient(120deg, #282230 0%, #3e3148 50%, #15141c 100%)',
+    posterBg: 'linear-gradient(155deg, #503b66, #17111f)',
+    ratings: { imdb: '6.7', tmdb: '7.6', trakt: '7.9' },
+    desc: '人人都爱月亮，谁又曾摘取月光？少女云厘为向父亲证明自己能够独立生活，报考了南芜的研究生。',
+    type: 'tv', platform: 'iQIYI', season: '第1季', finished: false, totalEpisodes: 24, airStartDate: '2026-12-25', updateMode: 'daily', epsPerUpdate: 1,
+    episodes: []
+  },
+  '十万狂花入梦来': {
+    id: '十万狂花入梦来', category: 'tv', platform: 'YOUKU', subLogo: 'YOUKU', title: '十万狂花入梦来', meta: '2026 · 剧情',
+    bg: 'linear-gradient(120deg, #2a1822 0%, #442230 50%, #161218 100%)',
+    posterBg: 'linear-gradient(155deg, #6b2846, #1d0d16)',
+    ratings: { imdb: '8.5', trakt: '8.4' },
+    desc: '“万恶之源”的魔头岐凤殷邂逅“唐僧肉”体质的少女鸭毛，被迫绑定的二人相互厌弃又相互救赎。',
+    type: 'tv', platform: 'YOUKU', season: '第1季', finished: false, totalEpisodes: 36, airStartDate: '2026-12-10', updateMode: 'daily', epsPerUpdate: 2,
+    episodes: []
+  },
+  '无可替代': {
+    id: '无可替代', category: 'tv', platform: 'YOUKU', subLogo: 'YOUKU', title: '无可替代', meta: '2026 · 剧情',
+    bg: 'linear-gradient(120deg, #1d222c 0%, #2d3544 50%, #12141a 100%)',
+    posterBg: 'linear-gradient(155deg, #354257, #12161e)',
+    ratings: { imdb: '7.1', tmdb: '7.5', trakt: '7.8' },
+    desc: '少女徐迟发誓这一生绝对不要成为被替代的弱者。',
+    type: 'tv', platform: 'YOUKU', season: '第1季', finished: false, totalEpisodes: 24, airStartDate: '2026-12-18', updateMode: 'daily', epsPerUpdate: 2,
+    episodes: []
+  },
+  '镇魂街': {
+    id: '镇魂街', category: 'anime', platform: 'bilibili', subLogo: 'bilibili', title: '镇魂街', meta: '2016 · 动画 / 奇幻',
+    bg: 'linear-gradient(120deg, #281818 0%, #3d2323 50%, #151318 100%)',
+    posterBg: 'linear-gradient(155deg, #5e2424, #1b0e0e)',
+    ratings: { imdb: '7.0', tmdb: '7.9', trakt: '7.3' },
+    desc: '普通大学毕业生夏铃误入罗刹街并遭到了危险，幸而被镇魂将曹焱兵搭救。',
+    type: 'tv', platform: 'bilibili', season: '第1季', finished: true, totalEpisodes: 24, airStartDate: '2016-04-28',
+    episodes: []
+  }
+};
+
+/* 为未建库的平台示例条目动态生成 DB 记录，确保各平台4个模块可点击进入详情 */
+const EXTRA_PLATFORM_ITEMS = [
+  { id: 'Netflix电影示例', platform: 'Netflix', category: 'movie', title: 'Netflix 热映电影', meta: '2026 · 电影 · Netflix', ratings: { tmdb: '7.8' } },
+  { id: 'Netflix动漫示例', platform: 'Netflix', category: 'anime', title: 'Netflix 热门动漫', meta: '2026 · 动漫 · Netflix', ratings: { tmdb: '7.9' } },
+  { id: '腾讯电影示例', platform: '腾讯视频', category: 'movie', title: '腾讯视频热映电影', meta: '2026 · 电影 · 腾讯视频', ratings: { tmdb: '7.6' } },
+  { id: '腾讯综艺示例', platform: '腾讯视频', category: 'variety', title: '腾讯视频热门综艺', meta: '2026 · 综艺 · 腾讯视频', ratings: { tmdb: '8.0' } },
+  { id: '爱奇艺电影示例', platform: 'iQIYI', category: 'movie', title: '爱奇艺热映电影', meta: '2026 · 电影 · 爱奇艺', ratings: { tmdb: '7.5' } },
+  { id: '爱奇艺动漫示例', platform: 'iQIYI', category: 'anime', title: '爱奇艺热门动漫', meta: '2026 · 动漫 · 爱奇艺', ratings: { tmdb: '7.7' } },
+  { id: '爱奇艺综艺示例', platform: 'iQIYI', category: 'variety', title: '爱奇艺热门综艺', meta: '2026 · 综艺 · 爱奇艺', ratings: { tmdb: '7.9' } },
+  { id: '优酷电影示例', platform: 'YOUKU', category: 'movie', title: '优酷热映电影', meta: '2026 · 电影 · 优酷', ratings: { tmdb: '7.4' } },
+  { id: '优酷动漫示例', platform: 'YOUKU', category: 'anime', title: '优酷热门动漫', meta: '2026 · 动漫 · 优酷', ratings: { tmdb: '7.8' } },
+  { id: '优酷综艺示例', platform: 'YOUKU', category: 'variety', title: '优酷热门综艺', meta: '2026 · 综艺 · 优酷', ratings: { tmdb: '7.7' } },
+  { id: 'B站电影示例', platform: 'bilibili', category: 'movie', title: 'B站热映电影', meta: '2026 · 电影 · 哔哩哔哩', ratings: { tmdb: '7.6' } },
+  { id: 'B站综艺示例', platform: 'bilibili', category: 'variety', title: 'B站热门综艺', meta: '2026 · 综艺 · 哔哩哔哩', ratings: { tmdb: '7.8' } },
+  { id: 'Disney动漫示例', platform: 'Disney+', category: 'anime', title: 'Disney+ 动画精选', meta: '2026 · 动漫 · Disney+', ratings: { tmdb: '8.0' } },
+  { id: 'Disney综艺示例', platform: 'Disney+', category: 'variety', title: 'Disney+ 综艺精选', meta: '2026 · 综艺 · Disney+', ratings: { tmdb: '7.7' } }
+];
+
+EXTRA_PLATFORM_ITEMS.forEach(it => {
+  DB[it.id] = {
+    id: it.id,
+    category: it.category,
+    platform: it.platform,
+    subLogo: it.platform,
+    title: it.title,
+    meta: it.meta,
+    bg: 'linear-gradient(120deg,#1b2436 0%,#2c3d59 50%,#111622 100%)',
+    posterBg: 'linear-gradient(155deg,#283a57,#101622)',
+    ratings: it.ratings,
+    desc: `「${it.title}」是 ${it.platform} 平台热播的${it.category === 'movie' ? '电影' : it.category === 'anime' ? '动漫' : it.category === 'variety' ? '综艺' : '电视剧'}内容。`,
+    type: it.category === 'movie' ? 'movie' : 'tv',
+    season: '第1季',
+    finished: it.category === 'movie',
+    totalEpisodes: it.category === 'movie' ? 1 : 12,
+    airStartDate: '2026-12-20',
+    updateMode: 'weekly',
+    epsPerUpdate: 1,
+    updateWeekday: 0,
+    date: '2026',
+    episodes: []
+  };
+});
+
+/* 其他页面数据 */
+const WATCHING_LIST = [
+  { title: '尚公主', ago: '2个月前', pct: 10.6, epText: '第1季 集1', platform: '腾讯视频', bg: 'linear-gradient(135deg,#5b3a2e,#2a1814)' },
+  { title: '希望', ago: '2个月前', pct: 1.4, epText: '02:37:01', platform: 'FORBED FILMS', bg: 'linear-gradient(135deg,#3b5268,#1a242e)' },
+  { title: '仙逆', ago: '2个月前', pct: 10.9, epText: '第1季 集2/200 · 剧集', platform: '腾讯视频', bg: 'linear-gradient(135deg,#252b6e,#121538)' },
+];
+
+const WANT_LIST = [
+  { title: '复仇者联盟5', year: 2026, genre: '科幻, 动作, 冒险', platform: 'MARVEL STUDIOS', ratings: { imdb: '6.7', tmdb: '6.6', trakt: '7.2', rt: 39, popcorn: 80 }, desc: '来自三个截然不同宇宙、深受喜爱的英雄们，被命运推向一场生死对决。', color: '#1c3026' },
+  { title: '新聊斋', year: 2026, genre: '剧情, 科幻奇幻', platform: '腾讯视频', ratings: { imdb: '9.1', tmdb: '7.8', trakt: '7.9' }, desc: '市井民间，奇诡异现。人妖神鬼通世故，花木鸟兽皆有灵。', color: '#1c2f28' },
+  { title: '心诉', year: 2026, genre: '剧情, 悬疑', platform: 'CCTV-8', ratings: { imdb: '9.5', trakt: '8.0' }, desc: '冷静理智的检察官徐如林在一次庭审中重逢了昔日徒弟罗迅。', color: '#1f2d3c' },
+];
+
+const WEEKLY_SCHEDULE = [
+  { day: '周六', date: '12/26', tag: '上周', items: [
+    { title: '新聊斋', meta: '2026 剧情, 科幻奇幻', platform: '腾讯视频', prog: 68, time: '18:00' },
+    { title: '心诉', meta: '2026 剧情, 悬疑', platform: 'CCTV-8', prog: 64, time: '19:00' },
+  ]},
+  { day: '周日', date: '12/27', tag: '昨天', items: [
+    { title: '新聊斋', meta: '2026 剧情, 科幻奇幻', platform: '腾讯视频', prog: 74, time: '18:00' },
+    { title: '心诉', meta: '2026 剧情, 悬疑', platform: 'CCTV-8', prog: 72, time: '19:00' },
+  ]},
+  { day: '周一', date: '12/28', tag: '今天', items: [
+    { title: '新聊斋', meta: '2026 剧情, 科幻奇幻', platform: '腾讯视频', prog: 80, time: '18:00' },
+    { title: '心诉', meta: '2026 剧情, 悬疑', platform: 'CCTV-8', prog: 78, time: '19:00' },
+  ]}
+];
+
+const HISTORY_DAYS = {
+  '2026-12-21': {
+    label: '12月21日 周一',
+    items: [
+      { title: 'Archives: The Nanyang Mystery', sub: 'S1E1–E5, E7–E30', hours: '19.3h', posterClass: '' },
+      { title: '斩神之凡尘神域', sub: 'S1E1–E15', hours: '10.0h', posterClass: 'red' },
+      { title: 'Battle Through the Heavens: The Battle of Two Emperors', sub: '', hours: '1.5h', posterClass: '' }
     ]
   }
 };
 
-/* 图三：Netflix 平台详情页 3 列网格（严格对应截图） */
-const PLATFORMS = [
-  {
-    id: 'Netflix',
-    name: 'NETFLIX',
-    color: '#e50914',
-    shows: [
-      { id: '刑事侦查局', title: '刑事侦查局', date: '1998-01-21', poster: '/w500/gCid1.jpg', color: '#26313d' },
-      { id: '早晨神话', title: '早晨神话', date: '2012-01-09', poster: '/w500/gm.jpg', color: '#5b4229' },
-      { id: 'WWE Raw', title: 'WWE Raw', date: '1993-01-11', poster: '/w500/wweraw.jpg', color: '#3b1414' },
-      { id: '艾米丽在巴黎', title: '艾米丽在巴黎', date: '2020-10-02', poster: '/w500/emily.jpg', color: '#4a1f2c' },
-      { id: '怪奇物语', title: '怪奇物语', date: '2016-07-15', poster: '/w500/st.jpg', color: '#461616' },
-      { id: '梦响年代', title: '梦响年代', date: '2026-12-11', poster: '/w500/tantara.jpg', color: '#6b532e' },
-      { id: 'JOJO的奇妙冒险', title: 'JOJO的奇妙冒险', date: '2012-10-06', poster: '/w500/jojo.jpg', color: '#2f3e5c' },
-      { id: '芝麻街', title: '芝麻街', date: '1969-11-10', poster: '/w500/sesame.jpg', color: '#3b4d24' },
-      { id: '路西法', title: '路西法', date: '2016-01-25', poster: '/w500/lucifer.jpg', color: '#3d1414' }
-    ]
-  },
-  {
-    id: '腾讯视频',
-    name: '腾讯视频',
-    color: '#00a4ff',
-    shows: [
-      { id: '雪中悍刀行', title: '雪中悍刀行', date: '2026-12-17', poster: '/w500/xz1.jpg', color: '#3a2f20' },
-      { id: '新聊斋', title: '新聊斋', date: '2026-12-01', poster: '/w500/xlz.jpg', color: '#1d382f' },
-      { id: '心诉', title: '心诉', date: '2026-12-05', poster: '/w500/xs.jpg', color: '#23374d' },
-      { id: '仙逆', title: '仙逆', date: '2023-09-25', poster: '/w500/xn.jpg', color: '#212a63' },
-      { id: '尚公主', title: '尚公主', date: '2026-11-20', poster: '/w500/sgz.jpg', color: '#4b2c22' },
-      { id: '一觉醒来', title: '一觉醒来', date: '2026-10-04', poster: '/w500/yjxl.jpg', color: '#22356b' }
-    ]
-  },
-  {
-    id: 'Disney+',
-    name: 'Disney+',
-    color: '#113ccf',
-    shows: [
-      { id: '复仇者联盟5', title: '复仇者联盟5', date: '2026-12-16', poster: '/w500/av5.jpg', color: '#1b3028' },
-      { id: '洛基', title: '洛基', date: '2021-06-09', poster: '/w500/loki.jpg', color: '#2a3b24' }
-    ]
-  },
-  {
-    id: '爱奇艺',
-    name: 'iQIYI 爱奇艺',
-    color: '#00be06',
-    shows: [
-      { id: '折月亮', title: '折月亮', date: '2026-12-01', poster: '/w500/zyl.jpg', color: '#3b2d4a' }
-    ]
-  },
-  {
-    id: '哔哩哔哩',
-    name: 'bilibili',
-    color: '#fb7299',
-    shows: [
-      { id: '镇魂街', title: '镇魂街', date: '2016-04-28', poster: '/w500/zhj.jpg', color: '#4b1d1d' }
-    ]
-  }
-];
-
-/* 首页各横向区块数据 */
-const CONTINUE_LIST = [
-  { title: '雪中悍刀行', ep: '第1季 · 看到第5集', time: '看到 24:51', pct: 16, color: 'linear-gradient(135deg,#3a2f20,#16120d)' },
-  { title: '刑事侦查局', ep: '第1季 · 看到第12集', time: '看到 08:10', pct: 22, color: 'linear-gradient(135deg,#2f4054,#151c24)' },
-  { title: '仙逆', ep: '第1季 · 看到第2集', time: '看到 02:24', pct: 10.9, color: 'linear-gradient(135deg,#252b6e,#121538)' }
-];
-
-const HOT_MOVIES = [
-  { id: '复仇者联盟5', title: '复仇者联盟5', sub: '2026 · 科幻/动作', poster: '/w500/av5.jpg', bg: '#1d4d42' },
-  { id: '沙丘 3', title: '沙丘 3', sub: '2026 · 科幻/冒险', poster: '/w500/dune3.jpg', bg: '#8c6c3e' },
-  { id: '蜘蛛侠：崭新之日', title: '蜘蛛侠：崭新之日', sub: '2026 · 动作/冒险', poster: '/w500/spidey.jpg', bg: '#9e4420' },
-  { id: '国王', title: '国王', sub: '2026 · 剧情/历史', poster: '/w500/king.jpg', bg: '#632018' }
-];
-
-const ON_AIR_LIST = [
-  { id: '雪中悍刀行', title: '雪中悍刀行', sub: '更新至 集5/30', poster: '/w500/xz1.jpg', bg: '#4a3923' },
-  { id: '新聊斋', title: '新聊斋', sub: '更新至 集32/40', poster: '/w500/xlz.jpg', bg: '#183329' },
-  { id: '心诉', title: '心诉', sub: '更新至 集24/30', poster: '/w500/xs.jpg', bg: '#1f3348' },
-  { id: '一觉醒来', title: '一觉醒来', sub: '全13集 · 已完结', poster: '/w500/yjxl.jpg', bg: '#202f5e' }
-];
-
-const TV_LIST = [
-  { id: '雪中悍刀行', title: '雪中悍刀行', sub: '2026 · 中国大陆', poster: '/w500/xz1.jpg', bg: '#4a3923' },
-  { id: '怪奇物语', title: '怪奇物语', sub: '2016 · 科幻/悬疑', poster: '/w500/st.jpg', bg: '#421414' },
-  { id: '艾米丽在巴黎', title: '艾米丽在巴黎', sub: '2020 · 剧情/喜剧', poster: '/w500/emily.jpg', bg: '#4c1e2c' },
-  { id: '路西法', title: '路西法', sub: '2016 · 奇幻/犯罪', poster: '/w500/lucifer.jpg', bg: '#3d1414' }
-];
-
-const ANIME_LIST = [
-  { id: 'JOJO的奇妙冒险', title: 'JOJO的奇妙冒险', sub: '2012 · 热血/冒险', poster: '/w500/jojo.jpg', bg: '#2c3b57' },
-  { id: '仙逆', title: '仙逆', sub: '2023 · 修真/奇幻', poster: '/w500/xn.jpg', bg: '#212963' },
-  { id: '镇魂街', title: '镇魂街', sub: '2016 · 动作/奇幻', poster: '/w500/zhj.jpg', bg: '#481c1c' }
-];
-
-const MOVIE_LIST = [
-  { id: '复仇者联盟5', title: '复仇者联盟5', sub: '2026 · 2小时45分', poster: '/w500/av5.jpg', bg: '#1d4d42' },
-  { id: '沙丘 3', title: '沙丘 3', sub: '2026 · 2小时30分', poster: '/w500/dune3.jpg', bg: '#8c6c3e' },
-  { id: '国王', title: '国王', sub: '2026 · 剧情', poster: '/w500/king.jpg', bg: '#632018' }
-];
-
-const VARIETY_LIST = [
-  { id: '早晨神话', title: '早晨神话', sub: '2012 · 脱口秀', poster: '/w500/gm.jpg', bg: '#5b4229' },
-  { id: 'WWE Raw', title: 'WWE Raw', sub: '1993 · 体育/娱乐', poster: '/w500/wweraw.jpg', bg: '#3b1414' },
-  { id: '芝麻街', title: '芝麻街', sub: '1969 · 少儿/综艺', poster: '/w500/sesame.jpg', bg: '#3b4d24' }
-];
-
-let currentShowId = '雪中悍刀行';
-let currentPlatformId = 'Netflix';
-const WANT_SET = new Set(['雪中悍刀行', '刑事侦查局']);
+let currentDetailId = '一觉醒来';
+let selectedHistDate = '2026-12-21';
+let subscribedShows = new Set(['新聊斋', '心诉', '一觉醒来', '哈利波特']);
+let currentPlatform = 'Netflix';
+let currentPlatformTab = 'movie';
 
 /* ============================================================
-   动态计算图五红框：播出日历横幅右侧 `12-23 集5/30`
-   根据当日时间和剧集排期自动更新
+   首页双轮播：10 秒自动切换
    ============================================================ */
-function computeBroadcastStatus(show) {
-  if (show.finished) return null;
-  const total = show.totalEpisodes || 30;
-  const entries = Object.entries(show.scheduleMap || {})
-    .map(([date, range]) => ({ date, range }))
-    .sort((a, b) => a.date.localeCompare(b.date));
+let currentHeroIndex = 0;
+let heroTimer = null;
+const heroSlides = document.querySelectorAll('.hero-slide');
+const heroDotEls = document.querySelectorAll('#heroDots i');
 
-  // 以当前日期为基准（若系统日期早于排期起始日，则用演示基准 2026-12-28 保证与截图一致）
-  const now = new Date();
-  const demoBase = new Date('2026-12-28T12:00:00');
-  const refDate = now.getFullYear() < 2025 ? demoBase : now;
+function goHeroSlide(idx) {
+  if (!heroSlides.length) return;
+  currentHeroIndex = (idx + heroSlides.length) % heroSlides.length;
+  heroSlides.forEach((el, i) => el.classList.toggle('active', i === currentHeroIndex));
+  heroDotEls.forEach((el, i) => el.classList.toggle('active', i === currentHeroIndex));
+  restartHeroTimer();
+}
 
-  // 找出截至参考日期已更新的最新一集
-  let latest = entries[0];
-  for (const item of entries) {
-    if (new Date(item.date + 'T00:00:00') <= refDate) {
-      latest = item;
-    }
-  }
-  if (!latest) return `待播 集0/${total}`;
-
-  const rangeStr = latest.range;
-  const firstEp = rangeStr.includes('-') ? rangeStr.split('-')[0] : rangeStr;
-  // 横幅日期：若当天在更新日之后 1 天内，展示最新已播日期（截图为 12-23）
-  const latestDate = new Date(latest.date + 'T00:00:00');
-  const bannerDateObj = new Date(latestDate.getTime() + 86400000);
-  const mm = String(bannerDateObj.getMonth() + 1).padStart(2, '0');
-  const dd = String(bannerDateObj.getDate()).padStart(2, '0');
-
-  return `${mm}-${dd} 集${firstEp}/${total}`;
+function restartHeroTimer() {
+  clearInterval(heroTimer);
+  heroTimer = setInterval(() => {
+    goHeroSlide(currentHeroIndex + 1);
+  }, 10000);
 }
 
 /* ============================================================
-   渲染首页 8 大模块
+   中国大陆时间校准：播出排期计算
    ============================================================ */
-function renderHomeModules() {
-  // 1. 继续观看
-  document.getElementById('rowContinue').innerHTML = CONTINUE_LIST.map(item => `
-    <div class="continue-card" onclick="openShowByName('${item.title}')">
-      <div class="continue-thumb" style="background:${item.color};">
-        <span>${item.time}</span>
+function computeShowSchedule(show) {
+  const china = getChinaDateParts();
+  const todayKey = china.dateKey;
+  const total = show.totalEpisodes || 1;
+  const isMovie = show.type === 'movie';
+
+  if (isMovie) {
+    const airKey = show.airStartDate || '2026-12-16';
+    const aired = airKey <= todayKey ? 1 : 0;
+    return {
+      isFinished: true,
+      statusLabel: '已完结',
+      statusClass: 'status-finished',
+      bannerText: aired ? `${todayKey.slice(5)} 集1/1` : `${airKey.slice(5)} 待映`,
+      airedEpisodes: aired,
+      totalEpisodes: 1,
+      scheduleMap: { [airKey]: '上映' },
+      monthKey: airKey.slice(0, 7),
+      todayKey
+    };
+  }
+
+  if (show.customScheduleMap) {
+    const keys = Object.keys(show.customScheduleMap).sort();
+    const pastKeys = keys.filter(k => k <= todayKey);
+    let aired = 0;
+    if (pastKeys.length) {
+      const lastRange = show.customScheduleMap[pastKeys[pastKeys.length - 1]];
+      const lastNum = Number(lastRange.includes('-') ? lastRange.split('-')[1] : lastRange);
+      aired = Math.min(total, lastNum);
+    }
+    if (typeof show.customAired === 'number' && !pastKeys.length) aired = show.customAired;
+
+    const isFinished = Boolean(show.finished) || aired >= total;
+    return {
+      isFinished,
+      statusLabel: isFinished ? '已完结' : '未完结',
+      statusClass: isFinished ? 'status-finished' : 'status-ongoing',
+      bannerText: `${todayKey.slice(5)} 集${aired}/${total}`,
+      airedEpisodes: aired,
+      totalEpisodes: total,
+      scheduleMap: show.customScheduleMap,
+      monthKey: (show.airStartDate || todayKey).slice(0, 7),
+      todayKey
+    };
+  }
+
+  const startKey = show.airStartDate || '2026-12-01';
+  const diffDays = diffDaysUTC(startKey, todayKey);
+  const epsPer = show.epsPerUpdate || 1;
+  let aired = 0;
+  const scheduleMap = {};
+
+  if (diffDays >= 0) {
+    if (show.updateMode === 'daily') {
+      aired = Math.min(total, (diffDays + 1) * epsPer);
+      for (let d = 0; d <= diffDays; d++) {
+        const key = addDaysUTC(startKey, d);
+        const startEp = d * epsPer + 1;
+        if (startEp > total) break;
+        const endEp = Math.min(total, startEp + epsPer - 1);
+        scheduleMap[key] = startEp === endEp ? `${startEp}` : `${startEp}-${endEp}`;
+      }
+    } else {
+      const targetWd = show.updateWeekday ?? getWeekdayUTC(startKey);
+      let firstKey = startKey;
+      let guard = 0;
+      while (getWeekdayUTC(firstKey) !== targetWd && guard < 14) {
+        firstKey = addDaysUTC(firstKey, 1);
+        guard++;
+      }
+      let ep = 1;
+      let curKey = firstKey;
+      while (curKey <= todayKey && ep <= total) {
+        const endEp = Math.min(total, ep + epsPer - 1);
+        scheduleMap[curKey] = ep === endEp ? `${ep}` : `${ep}-${endEp}`;
+        ep += epsPer;
+        curKey = addDaysUTC(curKey, 7);
+      }
+      aired = Math.min(total, Object.keys(scheduleMap).length * epsPer);
+    }
+  }
+
+  if (typeof show.customAired === 'number') {
+    aired = show.customAired;
+  }
+
+  const isFinished = Boolean(show.finished) || aired >= total;
+  const bannerText = `${todayKey.slice(5)} 集${aired}/${total}`;
+
+  return {
+    isFinished,
+    statusLabel: isFinished ? '已完结' : '未完结',
+    statusClass: isFinished ? 'status-finished' : 'status-ongoing',
+    bannerText,
+    airedEpisodes: aired,
+    totalEpisodes: total,
+    scheduleMap,
+    monthKey: startKey.slice(0, 7),
+    todayKey
+  };
+}
+
+/* ============================================================
+   首页渲染：正在热映 / 正在播出 / 播出平台
+   ============================================================ */
+function renderHomeHotAndOnAir() {
+  // 1) 正在热映：只显示电影类
+  const hotMovies = Object.values(DB).filter(item => item.category === 'movie');
+  const hotWrap = document.getElementById('homeHotMoviesWrap');
+  if (hotWrap && hotMovies.length) {
+    const m = hotMovies[0];
+    hotWrap.innerHTML = `
+      <div class="home-preview-card" onclick="openDetail('${m.id}')">
+        <div class="preview-thumb tall" style="background:linear-gradient(160deg,#1d4d42,#0e241f);">
+          复联5
+        </div>
+        <div class="preview-body">
+          <h4>${m.id}</h4>
+          <div class="meta">2026 · 科幻 / 动作 / 冒险 · 2小时45分钟</div>
+          <div class="ratings-row">${renderRatingsHTML(m.ratings)}</div>
+        </div>
       </div>
-      <div class="continue-prog"><i style="width:${item.pct}%"></i></div>
-      <div class="continue-info">
-        <h4>${item.title}</h4>
-        <p>${item.ep}</p>
+    `;
+  }
+
+  // 2) 正在播出：只显示电视剧、动漫、综艺类（未完结）
+  const allowedOnAirCats = ['tv', 'anime', 'variety'];
+  const onAirShows = Object.values(DB).filter(item =>
+    allowedOnAirCats.includes(item.category) && !item.finished && item.id === '新聊斋'
+  );
+  const onAirWrap = document.getElementById('homeOnAirWrap');
+  if (onAirWrap && onAirShows.length) {
+    const s = onAirShows[0];
+    const sched = computeShowSchedule(s);
+    onAirWrap.innerHTML = `
+      <div class="home-preview-card" onclick="openDetail('${s.id}')">
+        <div class="preview-thumb" style="background:linear-gradient(135deg,#1d382f,#0c1612);">
+          <span class="time-tag">${sched.bannerText}</span>
+        </div>
+        <div class="preview-body">
+          <h4>${s.id}</h4>
+          <div class="meta">电视剧 · ${s.meta} · 腾讯视频 · ${sched.statusLabel}</div>
+          <div class="preview-prog"><i style="width:${Math.round((sched.airedEpisodes / sched.totalEpisodes) * 100)}%"></i></div>
+          <div class="ratings-row">${renderRatingsHTML(s.ratings)}</div>
+        </div>
       </div>
+    `;
+  }
+}
+
+/* 渲染首页「播出平台」独立胶囊（无多余标题文案） */
+function renderHomePlatforms() {
+  const listEl = document.getElementById('homePlatformList');
+  if (!listEl) return;
+  const platformOrder = ['Netflix', '腾讯视频', 'iQIYI', 'YOUKU', 'bilibili', 'Disney+'];
+  listEl.innerHTML = platformOrder.map(pid => `
+    <div class="platform-item" onclick="openPlatformOverlay('${pid}')">
+      ${renderPlatformLogoHTML(pid)}
     </div>
   `).join('');
+}
 
-  // 通用海报渲染
-  const renderPosterRow = (elId, list) => {
-    document.getElementById(elId).innerHTML = list.map(item => `
-      <div class="poster-card" onclick="openShowByName('${item.id}')">
-        <div class="poster-box" style="background:${item.bg};">
-          <img src="${imgUrl(item.poster)}" alt="${item.title}" onerror="this.style.display='none'">
-          <span class="poster-tag">${item.sub.split('·')[0]}</span>
-        </div>
-        <h4>${item.title}</h4>
-        <p>${item.sub}</p>
-      </div>
-    `).join('');
-  };
+/* ============================================================
+   平台详情弹层（含 电影 / 电视剧 / 动漫 / 综艺 四个模块）
+   ============================================================ */
+function openPlatformOverlay(platformId) {
+  currentPlatform = platformId;
+  currentPlatformTab = 'movie';
+  document.getElementById('platformHeaderTitle').innerHTML = renderPlatformLogoHTML(platformId);
+  document.getElementById('platformOverlay').classList.add('show');
+  renderPlatformTabs();
+  renderPlatformContent();
+}
 
-  renderPosterRow('rowHotMovies', HOT_MOVIES);
-  renderPosterRow('rowOnAir', ON_AIR_LIST);
-  renderPosterRow('rowTv', TV_LIST);
-  renderPosterRow('rowAnime', ANIME_LIST);
-  renderPosterRow('rowMovies', MOVIE_LIST);
-  renderPosterRow('rowVariety', VARIETY_LIST);
+function closePlatformOverlay() {
+  document.getElementById('platformOverlay').classList.remove('show');
+}
 
-  // 4. 播出平台（图二风格）
-  document.getElementById('rowPlatforms').innerHTML = PLATFORMS.map(p => {
-    const posters = p.shows.slice(0, 4);
+function renderPlatformTabs() {
+  const tabsEl = document.getElementById('platformTabs');
+  if (!tabsEl) return;
+  tabsEl.innerHTML = PLATFORM_CATEGORIES.map(cat => `
+    <button class="platform-tab-btn ${cat.key === currentPlatformTab ? 'active' : ''}"
+      onclick="switchPlatformTab('${cat.key}')">${cat.label}</button>
+  `).join('');
+}
+
+function switchPlatformTab(catKey) {
+  currentPlatformTab = catKey;
+  renderPlatformTabs();
+  renderPlatformContent();
+}
+
+function renderPlatformContent() {
+  const wrap = document.getElementById('platformContent');
+  if (!wrap) return;
+
+  const map = PLATFORM_SHOWS[currentPlatform] || {};
+  const ids = map[currentPlatformTab] || [];
+  const items = ids.map(id => DB[id]).filter(Boolean);
+
+  if (!items.length) {
+    wrap.innerHTML = `<div style="color:#707888;font-size:13px;padding:24px 0;">该分类暂无影视内容</div>`;
+    return;
+  }
+
+  wrap.innerHTML = items.map(item => {
+    const sched = computeShowSchedule(item);
+    const catLabel = item.category === 'movie' ? '电影' : item.category === 'anime' ? '动漫' : item.category === 'variety' ? '综艺' : '电视剧';
     return `
-      <div class="platform-card" onclick="openPlatformView('${p.id}')">
-        <div class="platform-logo-text" style="color:${p.color};">${p.name}</div>
-        <div class="platform-collage">
-          ${posters.map(s => `
-            <div class="mini-poster" style="background:${s.color};">
-              <img src="${imgUrl(s.poster)}" alt="${s.title}" onerror="this.style.display='none'">
-            </div>
-          `).join('')}
+      <div class="home-preview-card" style="max-width:none;" onclick="openDetail('${item.id}')">
+        <div class="preview-thumb tall" style="background:${item.posterBg || item.bg};">
+          ${escapeTitle(item.id)}
+        </div>
+        <div class="preview-body">
+          <h4>${item.id}</h4>
+          <div class="meta">${catLabel} · ${item.meta}</div>
+          <div class="meta" style="margin-bottom:6px;">${sched.statusLabel} · ${sched.bannerText}</div>
+          <div class="ratings-row">${renderRatingsHTML(item.ratings)}</div>
         </div>
       </div>
     `;
   }).join('');
 }
 
+function escapeTitle(t) {
+  return String(t || '').slice(0, 4);
+}
+
 /* ============================================================
-   图三：点击播出平台 -> 平台详情页（3列网格）
+   渲染其他页面
    ============================================================ */
-function openPlatformView(platformId) {
-  const p = PLATFORMS.find(x => x.id === platformId) || PLATFORMS[0];
-  currentPlatformId = p.id;
-  document.getElementById('platformViewTitle').textContent = p.id;
-  document.getElementById('platformGrid').innerHTML = p.shows.map(s => `
-    <div class="grid-show-item" onclick="openShowByName('${s.id}')">
-      <div class="grid-show-poster" style="background:${s.color};">
-        <img src="${imgUrl(s.poster)}" alt="${s.title}" onerror="this.style.display='none'">
-      </div>
-      <h4>${s.title}</h4>
-      <p>${s.date}</p>
+function renderProfile() {
+  const days = [
+    { d: '27', w: '周日' }, { d: '28', w: '周一', active: true }, { d: '29', w: '周二' },
+    { d: '30', w: '周三' }, { d: '31', w: '周四' }, { d: '1', w: '周五' }, { d: '2', w: '周六' }
+  ];
+  document.getElementById('profileWeekStrip').innerHTML = days.map(day => `
+    <div class="week-day-col ${day.active ? 'active' : ''}">
+      <div>${day.d}</div>
+      <div>${day.w}</div>
+      ${day.d === '27' || day.d === '28' ? `<div class="mini-poster">${day.d === '27' ? '聊斋' : '心诉'}</div>` : ''}
     </div>
   `).join('');
-  document.getElementById('platformView').classList.add('show');
+
+  document.getElementById('profileWatchingRow').innerHTML = WATCHING_LIST.map(w => `
+    <div class="mini-card" onclick="openDetail('${w.title}')">
+      <div class="cover" style="background:${w.bg};">${w.title}</div>
+      <h5>${w.title}</h5>
+      <p>${w.title === '仙逆' ? '2023' : '2026'}</p>
+    </div>
+  `).join('');
+
+  document.getElementById('profileWantRow').innerHTML = WANT_LIST.map(w => `
+    <div class="mini-card" onclick="openDetail('${w.title}')">
+      <div class="cover" style="background:${w.color}; font-size:13px;">${w.title}</div>
+      <h5>${w.title}</h5>
+      <p>${w.year}</p>
+    </div>
+  `).join('');
 }
 
-function closePlatformView() {
-  document.getElementById('platformView').classList.remove('show');
+function renderWatchingPage() {
+  document.getElementById('watchingListGrid').innerHTML = WATCHING_LIST.map(w => `
+    <div class="watching-row-card" onclick="openDetail('${w.title}')">
+      <div class="watching-thumb" style="background:${w.bg};">
+        <span class="pct">▶ ━━ ${w.pct}%</span>
+      </div>
+      <div class="watching-body">
+        <h4>${w.title}</h4>
+        <div class="ago">${w.ago}</div>
+        <div class="ep-line">
+          <span>${w.epText}</span>
+          <span>${platformBadgeHTML(w.platform)}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderWantPage() {
+  document.getElementById('wantListGrid').innerHTML = WANT_LIST.map(w => `
+    <div class="want-item-card" onclick="openDetail('${w.title}')">
+      <div class="want-poster" style="background:${w.color};">${w.title}</div>
+      <div class="want-info">
+        <div class="want-info-top">
+          <h4>${w.title}</h4>
+          ${platformBadgeHTML(w.platform)}
+        </div>
+        <div class="meta">${w.year} ${w.genre}</div>
+        <div class="desc">${w.desc}</div>
+        <div class="ratings-row">${renderRatingsHTML(w.ratings)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderWeeklySchedule() {
+  document.getElementById('weeklyScheduleList').innerHTML = WEEKLY_SCHEDULE.map(g => `
+    <div class="schedule-group">
+      <div class="sched-date">
+        <strong>${g.day}</strong>
+        <span>${g.date}<br/>${g.tag}</span>
+      </div>
+      <div class="sched-cards">
+        ${g.items.map(it => {
+          const show = DB[it.title];
+          const sched = show ? computeShowSchedule(show) : null;
+          return `
+            <div class="sched-card" onclick="openDetail('${it.title}')">
+              <div class="sched-poster">🎬</div>
+              <div class="sched-info">
+                <div class="sched-info-top">
+                  <h4>${it.title}</h4>
+                  ${platformBadgeHTML(it.platform)}
+                </div>
+                <div class="meta">${it.meta}</div>
+                <div class="sched-prog"><i style="width:${it.prog}%"></i></div>
+                <div class="sched-bottom">
+                  <span>${sched ? sched.bannerText : it.title}</span>
+                  <span>🔔 ${it.time}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderHistoryCalendar() {
+  const grid = document.getElementById('histCalGrid');
+  if (!grid) return;
+  let html = `<div class="hist-cal-cell empty"></div>`;
+  for (let d = 1; d <= 31; d++) {
+    const key = `2026-12-${String(d).padStart(2, '0')}`;
+    let cls = 'hist-cal-cell';
+    if (key === selectedHistDate) cls += ' selected';
+    let inner = `${d}`;
+    if (d === 21) inner += `<span class="plus-badge">+2</span>`;
+    else if (d === 22) inner = `<div class="thumb-fill red-poster">22</div>`;
+    else if (d === 25) inner = `<div class="thumb-fill green-poster">25</div>`;
+    html += `<div class="${cls}" onclick="selectHistDate('${key}')">${inner}</div>`;
+  }
+  grid.innerHTML = html;
+  renderHistDayDetail();
+}
+
+function selectHistDate(key) {
+  selectedHistDate = key;
+  renderHistoryCalendar();
+}
+
+function renderHistDayDetail() {
+  const box = document.getElementById('histDayDetail');
+  if (!box) return;
+  const rec = HISTORY_DAYS[selectedHistDate] || { label: '12月21日 周一', items: HISTORY_DAYS['2026-12-21'].items };
+  box.innerHTML = `
+    <h4>${rec.label}</h4>
+    ${rec.items.map(it => `
+      <div class="hist-media-row">
+        <div class="hist-media-poster ${it.posterClass}">${it.posterClass === 'red' ? '斩神' : ''}</div>
+        <div class="hist-media-mid">
+          <h5>${it.title}</h5>
+          ${it.sub ? `<p>${it.sub}</p>` : ''}
+        </div>
+        <div class="hist-media-hours">${it.hours}</div>
+      </div>
+    `).join('')}
+  `;
 }
 
 /* ============================================================
-   图四（已完结） / 图五（未完结）影视详情页
+   详情页 & 弹窗
    ============================================================ */
-function openShowByName(name) {
-  if (!SHOWS[name]) {
-    // 若点击其他示例卡片，自动生成对应的已完结或未完结示例详情
-    SHOWS[name] = {
-      id: name,
-      platform: name === '怪奇物语' || name === '艾米丽在巴黎' || name === '路西法' ? 'Netflix' : '腾讯视频',
-      title: name,
-      dateText: '2026年12月18日 · 中国大陆 · 24集',
-      desc: `「${name}」高口碑热播作品，剧情跌宕起伏，人物关系错综复杂。`,
-      ratings: { imdb: '7.8', tmdb: '8.2', trakt: '7.9', douban: '8.5' },
-      poster: '/w500/demo.jpg',
-      backdrop: '/w1280/demo_b.jpg',
-      fallbackBg: 'linear-gradient(145deg,#3a4659,#8392a8 55%,#454c57)',
-      finished: name !== '仙逆' && name !== '新聊斋',
-      season: '第1季',
-      totalEpisodes: 24,
-      episodeRanges: ['1 · 100', '101 · 200'],
-      episodes: [
-        { date: '2026-12-18', ep: '第1集', dur: '45分钟', title: '序幕', desc: '故事由此展开，主角踏上全新旅程。', color: '#3c4d63' },
-        { date: '2026-12-19', ep: '第2集', dur: '45分钟', title: '转折', desc: '突发事件打破平静，各方势力暗流涌动。', color: '#4f3c63' }
-      ]
-    };
-  }
+function openDetail(title) {
+  const item = DB[title] || DB['一觉醒来'];
+  currentDetailId = item.id;
+  const sched = computeShowSchedule(item);
 
-  const show = SHOWS[name];
-  currentShowId = name;
+  const hero = document.getElementById('detailHero');
+  hero.style.background = `linear-gradient(to top, #0b0d13 4%, rgba(11,13,19,0.45) 50%), ${item.bg}`;
 
-  // 背景 + 居中竖版海报
-  const hero = document.getElementById('mdHero');
-  hero.style.background = `linear-gradient(to bottom, rgba(255,255,255,0.12), rgba(110,115,125,0.5) 55%, #8e929c 100%), ${show.fallbackBg}`;
-  document.getElementById('mdPoster').innerHTML = `
-    <img src="${imgUrl(show.poster)}" alt="${show.title}" onerror="this.style.display='none'">
-  `;
-  document.getElementById('mdMeta').textContent = show.dateText;
-  document.getElementById('mdDesc').textContent = show.desc;
-  document.getElementById('mdRatings').innerHTML = `<div class="ratings-row" style="color:#fff;">${renderRatings(show.ratings)}</div>`;
+  document.getElementById('detailSubLogo').textContent = item.subLogo || '';
+  document.getElementById('detailMainTitle').textContent = item.title;
+  document.getElementById('detailMetaLine').textContent = item.meta;
+  document.getElementById('detailRatingsRow').innerHTML = renderRatingsHTML(item.ratings);
+  document.getElementById('detailFullDesc').textContent = item.desc;
 
-  // 下半部分：第1季 + （未完结显示自动更新的播出日历横幅）+ 单集卡片
-  let html = `<div class="season-heading">${show.season} ⌄</div>`;
+  const statusBtn = document.getElementById('detailStatusBtn');
+  statusBtn.textContent = sched.statusLabel;
+  statusBtn.className = `res-pill-btn ${sched.statusClass}`;
 
-  if (!show.finished) {
-    const statusText = computeBroadcastStatus(show);
-    html += `
-      <div class="broadcast-banner" onclick="openCalModal('${show.id}')">
-        <span>▦ 播出日历</span>
-        <span class="right-status">${statusText} ›</span>
+  const body = document.getElementById('detailBodySection');
+  if (item.type === 'tv') {
+    const epHtml = (item.episodes && item.episodes.length) ? `
+      <div class="episode-row">
+        ${item.episodes.map(ep => `
+          <div class="episode-card">
+            <div class="episode-thumb" style="background:${ep.color};">${ep.ep} 画面</div>
+            <div class="episode-meta">
+              <div class="d">${ep.date} · ${ep.dur}分钟</div>
+              <h5>${ep.title}</h5>
+              <p>${ep.desc}</p>
+            </div>
+          </div>
+        `).join('')}
       </div>
+    ` : `<div style="padding:20px 0;color:#707888;font-size:12px;">暂无分集详情</div>`;
+
+    body.innerHTML = `
+      <div class="season-bar">${item.season || '第1季'} ⌄</div>
+      <div class="broadcast-box" onclick="openCalendarModal()">
+        <span>📅 播出日历</span>
+        <span>${sched.bannerText} ›</span>
+      </div>
+      ${epHtml}
     `;
-  }
-
-  html += `
-    <div class="episode-row no-scrollbar">
-      ${show.episodes.map((ep, idx) => `
-        <div class="episode-card">
-          <div class="episode-thumb" style="background:${ep.color};">
-            <img src="${imgUrl(show.poster)}" alt="${ep.title}" onerror="this.style.display='none'">
+  } else {
+    const series = item.series || [];
+    body.innerHTML = `
+      <div class="section-head"><div class="section-title">复仇者联盟（系列）</div></div>
+      <div class="series-row">
+        ${series.map(s => `
+          <div class="series-card ${s.active ? 'active' : ''}">
+            <div class="series-art" style="background:${s.color};">${s.title}</div>
+            <div class="series-meta">
+              <h5>${s.title}</h5>
+              <div class="d">${s.date}</div>
+              <p>${s.desc}</p>
+            </div>
           </div>
-          <div class="episode-info">
-            <div class="date">${ep.date}</div>
-            <div class="ep-meta">${ep.ep} · ${ep.dur}</div>
-            <h5>${ep.title}</h5>
-            <p>${ep.desc}</p>
-          </div>
-        </div>
-      `).join('')}
-    </div>
-  `;
-
-  // 已完结显示底部集数分组胶囊（图四）
-  if (show.finished && show.episodeRanges) {
-    html += `
-      <div class="episode-range-pills no-scrollbar">
-        ${show.episodeRanges.map((r, i) => `
-          <div class="range-pill ${i === 0 ? 'active' : ''}">${r}</div>
         `).join('')}
       </div>
     `;
   }
 
-  document.getElementById('mdBodyInner').innerHTML = html;
-  document.getElementById('mediaDetailOverlay').classList.add('show');
+  document.getElementById('detailOverlay').classList.add('show');
 }
 
-function closeMediaDetail() {
-  document.getElementById('mediaDetailOverlay').classList.remove('show');
+function handleStatusAction() { openCalendarModal(); }
+function closeDetail() { document.getElementById('detailOverlay').classList.remove('show'); }
+
+function addToWantFromDetail() {
+  const item = DB[currentDetailId] || DB['一觉醒来'];
+  subscribedShows.add(item.id);
+  const posterEl = document.getElementById('ticketPoster');
+  posterEl.style.background = item.posterBg || item.bg;
+  document.getElementById('ticketPosterText').textContent = item.title.slice(0, 6);
+  document.getElementById('ticketTitle').textContent = item.title;
+  document.getElementById('ticketDesc').textContent = item.desc;
+  document.getElementById('ticketDate').textContent = `${item.date || item.meta.split('·')[0].trim()} · 已加入追剧日历`;
+  document.getElementById('ticketRatings').innerHTML = renderRatingsHTML(item.ratings);
+
+  const overlay = document.getElementById('ticketOverlay');
+  overlay.classList.add('show');
+  setTimeout(() => {
+    overlay.classList.remove('show');
+    showToast(`《${item.title}》已加入待看并同步追剧日历`);
+  }, 1800);
 }
 
-function addCurrentToWant() {
-  const show = SHOWS[currentShowId];
-  WANT_SET.add(currentShowId);
-  showToast(`《${show.title}》已加入待看与追剧日历`);
-  renderScheduleAndWantPages();
-}
+function openCalendarModal() {
+  const item = DB[currentDetailId] || DB['一觉醒来'];
+  const sched = computeShowSchedule(item);
 
-/* ============================================================
-   图六：播出日历弹窗（3种日期状态）
-   ============================================================ */
-function openCalModal(showId) {
-  const show = SHOWS[showId] || SHOWS[currentShowId];
-  currentShowId = show.id;
+  document.getElementById('calModalPoster').textContent = item.type === 'tv' ? '📺' : '🎬';
+  document.getElementById('calModalPoster').style.background = item.posterBg || item.bg;
+  document.getElementById('calModalTitle').textContent = item.title;
+  document.getElementById('calModalSub').textContent = item.type === 'tv'
+    ? `${item.season || '第1季'} · 共${sched.totalEpisodes}集 · ${sched.statusLabel}`
+    : `${item.meta} · ${sched.statusLabel}`;
+  document.getElementById('calModalDesc').textContent = item.desc;
+  document.getElementById('calModalRatings').innerHTML = renderRatingsHTML(item.ratings);
 
-  document.getElementById('calSheetPoster').innerHTML = `
-    <img src="${imgUrl(show.poster)}" alt="${show.title}" onerror="this.style.display='none'">
-  `;
-  document.getElementById('calSheetTitle').textContent = show.title;
-  document.getElementById('calSheetPlatform').innerHTML = show.platform === '腾讯视频' ? tencentLogoHTML() : `<span style="font-size:12px;font-weight:800;color:#555;">${show.platform}</span>`;
-  document.getElementById('calSheetSub').textContent = `${show.season} · 共${show.totalEpisodes}集`;
-  document.getElementById('calSheetDesc').textContent = show.desc;
-  document.getElementById('calSheetScore').textContent = show.ratings.tmdb || show.ratings.douban || '8.0';
+  const [y, m] = sched.monthKey.split('-').map(Number);
+  document.getElementById('calModalMonthTitle').textContent = `${y}年${m}月`;
+  const firstWeekday = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+  const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
 
-  // 动态渲染 2026年12月日历（图六）
-  const [year, month] = (show.scheduleMonth || '2026-12').split('-').map(Number);
-  document.getElementById('calSheetMonth').textContent = `${year}年${month}月`;
-
-  const firstWeekday = new Date(year, month - 1, 1).getDay();
-  const daysInMonth = new Date(year, month, 0).getDate();
-  const todayKey = '2026-12-28'; // 图六绿点“今天”
-
-  let cells = '';
-  for (let i = 0; i < firstWeekday; i++) cells += `<div></div>`;
-
+  let html = '';
+  for (let i = 0; i < firstWeekday; i++) html += `<div></div>`;
   for (let d = 1; d <= daysInMonth; d++) {
-    const key = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-    const epRange = show.scheduleMap ? show.scheduleMap[key] : '';
-    const isToday = key === todayKey;
-    const cls = ['cal-cell', epRange ? 'has-update' : '', isToday ? 'is-today' : ''].filter(Boolean).join(' ');
-
-    cells += `
-      <div class="${cls}">
-        <div class="num-wrap">
-          ${d}
-          ${isToday ? `<span class="today-dot"></span>` : ''}
-        </div>
-        ${epRange ? `<span class="ep-range">${epRange}</span>` : ''}
-      </div>
-    `;
+    const key = `${y}-${pad2(m)}-${pad2(d)}`;
+    const epRange = sched.scheduleMap[key] || '';
+    const isToday = key === sched.todayKey;
+    html += `<div class="cal-day-pill ${epRange ? 'has-ep' : ''} ${isToday ? 'today-dot' : ''}">${d}${epRange ? `<small>${epRange}</small>` : ''}</div>`;
   }
+  document.getElementById('calModalDays').innerHTML = html;
 
-  document.getElementById('calSheetGrid').innerHTML = cells;
+  const unsubBtn = document.getElementById('calUnsubBtn');
+  const isSub = subscribedShows.has(item.id);
+  unsubBtn.disabled = !isSub;
+  unsubBtn.textContent = isSub ? '取消订阅' : '已取消订阅';
   document.getElementById('calModalOverlay').classList.add('show');
 }
 
-function closeCalModal() {
+function closeCalendarModal() {
   document.getElementById('calModalOverlay').classList.remove('show');
 }
 
 function unsubscribeCurrentShow() {
-  const show = SHOWS[currentShowId];
-  if (show && show.scheduleMap) {
-    show.scheduleMap = {};
-  }
-  WANT_SET.delete(currentShowId);
-  if (document.getElementById('calModalOverlay').classList.contains('show')) {
-    openCalModal(currentShowId);
-  }
-  showToast(`已取消订阅《${show ? show.title : ''}》`);
+  const item = DB[currentDetailId] || DB['一觉醒来'];
+  subscribedShows.delete(item.id);
+  closeCalendarModal();
+  showToast(`已取消订阅《${item.title}》`);
 }
 
-/* ============================================================
-   追剧日历页 & 待看页
-   ============================================================ */
-function renderScheduleAndWantPages() {
-  const items = Object.values(SHOWS);
-  document.getElementById('scheduleList').innerHTML = items.map(s => {
-    const status = s.finished ? '已完结' : computeBroadcastStatus(s);
-    return `
-      <div class="continue-card" style="width:100%;display:flex;align-items:center;gap:14px;padding:12px;" onclick="openShowByName('${s.id}')">
-        <div class="continue-thumb" style="width:74px;height:104px;flex-shrink:0;background:${s.fallbackBg};">
-          <img src="${imgUrl(s.poster)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">
-        </div>
-        <div style="flex:1;">
-          <h4 style="font-size:15px;font-weight:800;">${s.title}</h4>
-          <p style="margin:4px 0 6px;color:#6e6e73;">${s.dateText}</p>
-          <span class="poster-tag" style="background:#0a84ff;">${status}</span>
-        </div>
-      </div>
-    `;
-  }).join('');
+document.getElementById('calModalOverlay').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeCalendarModal();
+});
 
-  document.getElementById('wantList').innerHTML = Array.from(WANT_SET).map(id => {
-    const s = SHOWS[id];
-    if (!s) return '';
-    return `
-      <div class="continue-card" style="width:100%;display:flex;align-items:center;gap:14px;padding:12px;" onclick="openShowByName('${s.id}')">
-        <div class="continue-thumb" style="width:74px;height:104px;flex-shrink:0;background:${s.fallbackBg};">
-          <img src="${imgUrl(s.poster)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">
-        </div>
-        <div style="flex:1;">
-          <h4 style="font-size:15px;font-weight:800;">${s.title}</h4>
-          <p style="margin:4px 0 4px;color:#6e6e73;">${s.platform} · ${s.season}</p>
-          <div class="ratings-row" style="color:#1c1c1e;">${renderRatings(s.ratings)}</div>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-/* 顶部导航切换 */
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    const page = btn.dataset.page;
+    const target = btn.dataset.page;
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    const target = document.getElementById('page-' + page);
-    if (target) target.classList.add('active');
+    const pageEl = document.getElementById(`page-${target}`);
+    if (pageEl) pageEl.classList.add('active');
   });
 });
 
 /* 初始化 */
-renderHomeModules();
-renderScheduleAndWantPages();
+document.getElementById('heroRatings1').innerHTML = renderRatingsHTML(DB['哈利波特'].ratings);
+document.getElementById('heroRatings2').innerHTML = renderRatingsHTML(DB['一觉醒来'].ratings);
+
+renderHomeHotAndOnAir();
+renderHomePlatforms();
+
+const xsSched = computeShowSchedule(DB['心诉']);
+const xsMeta = document.getElementById('homeTvMeta');
+if (xsMeta) xsMeta.textContent = `2026 · 剧情 / 悬疑 · ${xsSched.bannerText}`;
+
+renderProfile();
+renderWatchingPage();
+renderWantPage();
+renderWeeklySchedule();
+renderHistoryCalendar();
+restartHeroTimer();
 </script>
 </body>
 </html>
