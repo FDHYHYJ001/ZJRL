@@ -390,7 +390,7 @@
     line-height: 1;
     font-family: "Arial Black", Impact, sans-serif;
   }
-  /* 腾讯视频图标风格 */
+  /* Tencent Video图标风格 */
   .logo-tencent-svg { width: 20px; height: 20px; flex-shrink: 0; }
   .tx-name { color: #ffffff; }
 
@@ -799,7 +799,7 @@
       </div>
       <div class="preview-body">
         <h4>尚公主</h4>
-        <div class="meta">第1季 · 第1集 · 腾讯视频 · 2个月前</div>
+        <div class="meta">第1季 · 第1集 · Tencent Video · 2个月前</div>
         <div class="preview-prog"><i style="width:10.6%"></i></div>
         <div class="ratings-row">
           <span class="rating-item"><span class="badge-imdb">IMDb</span>7.3</span>
@@ -856,11 +856,11 @@
     </div>
     <div class="home-preview-card" onclick="openDetail('仙逆')">
       <div class="preview-thumb" style="background:linear-gradient(135deg,#252b6e,#121538);">
-        <span class="time-tag">腾讯视频</span>
+        <span class="time-tag">Tencent Video</span>
       </div>
       <div class="preview-body">
         <h4>仙逆</h4>
-        <div class="meta">2023 · 动画 / 奇幻 / 修真 · 腾讯视频</div>
+        <div class="meta">2023 · 动画 / 奇幻 / 修真 · Tencent Video</div>
         <div class="ratings-row">
           <span class="rating-item"><span class="badge-imdb">IMDb</span>8.4</span>
           <span class="rating-item"><span class="badge-tmdb">TMDB</span>8.1</span>
@@ -1210,7 +1210,7 @@ function renderRatingsHTML(r) {
 function platformBadgeHTML(p) {
   if (!p) return '';
   const map = {
-    '腾讯视频': '<span class="platform-badge p-tencent">▶ 腾讯视频</span>',
+    'Tencent Video': '<span class="platform-badge p-tencent">▶ Tencent Video</span>',
     'CCTV-8': '<span class="platform-badge p-cctv">CCTV 8 电视剧</span>',
     'YOUKU': '<span class="platform-badge p-youku">▶ YOUKU</span>',
     'iQIYI': '<span class="platform-badge p-iqiyi">iQIYI 爱奇艺</span>',
@@ -1288,14 +1288,14 @@ function renderPlatformLogoHTML(platformId) {
         </svg>
         <span class="platform-item-name" style="color:#1CE783;">Hulu+</span>`;
 
-    case '腾讯视频':
+    case 'Tencent Video':
       return `
         <svg class="logo-tencent-svg" viewBox="0 0 24 24" fill="none">
           <path d="M4.2 5.4C4.2 4.1 5.6 3.3 6.7 4L12.2 7.5L8 14.5L4.2 9.8V5.4Z" fill="#00A4FF"/>
           <path d="M12.2 7.5L17.4 4.6C18.6 3.9 20 4.8 20 6.2V9.2L13.6 13L12.2 7.5Z" fill="#00D95F"/>
           <path d="M13.6 13L20 9.2V16.8C20 18.3 18.4 19.2 17.1 18.5L11.2 15.2L13.6 13Z" fill="#FF7A00"/>
         </svg>
-        <span class="platform-item-name tx-name">腾讯视频</span>`;
+        <span class="platform-item-name tx-name">Tencent Video</span>`;
 
     case 'iQIYI':
       return `
@@ -1314,14 +1314,14 @@ function renderPlatformLogoHTML(platformId) {
         </svg>
         <span class="platform-item-name" style="color:#3FA9FF;">优酷</span>`;
 
-    case '芒果':
+    case 'Mango TV':
       return `
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
           <path d="M16.5 4.2c1.2-.5 2.5-.2 3.2.5-.6 1.1-1.8 1.9-3.1 2-1.2.1-2-.2-2-.2s.7-1.8 1.9-2.3z" fill="#FF6600"/>
           <path d="M12.2 6.8C7.8 6.8 4.5 10.2 4.5 14.5c0 3.2 2.4 5.5 5.6 5.5 4.6 0 9.4-3.7 9.4-8.4 0-3-2.6-4.8-7.3-4.8z" fill="#FF6A00"/>
           <path d="M8.5 14.2c0-2.1 1.6-3.8 3.8-4.2" stroke="#FFD08A" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
-        <span class="platform-item-name" style="color:#FF7A1A;">芒果</span>`;
+        <span class="platform-item-name" style="color:#FF7A1A;">Mango TV</span>`;
 
     case 'bilibili':
       return `
@@ -1392,7 +1392,7 @@ const PLATFORM_SHOWS = {
     anime: [],
     variety: []
   },
-  '腾讯视频': {
+  'Tencent Video': {
     movie: ['腾讯电影示例'],
     tv: ['新聊斋', '尚公主', '心诉'],
     anime: ['仙逆', '一觉醒来'],
@@ -1410,7 +1410,7 @@ const PLATFORM_SHOWS = {
     anime: ['优酷动漫示例'],
     variety: ['优酷综艺示例']
   },
-  '芒果': {
+  'Mango TV': {
     movie: [],
     tv: [],
     anime: [],
@@ -1445,7 +1445,7 @@ const DB = {
     ]
   },
   '一觉醒来': {
-    id: '一觉醒来', category: 'anime', platform: '腾讯视频', subLogo: 'TOKYO MX',
+    id: '一觉醒来', category: 'anime', platform: 'Tencent Video', subLogo: 'TOKYO MX',
     title: '一觉醒来就有了最强装备跟太空船，决定以自家独栋建筑为目标当佣兵自由过活',
     meta: '2026年10月4日 · 日本 · 13 集',
     bg: 'linear-gradient(125deg, #080e24 0%, #1d2b5c 45%, #382a54 100%)',
@@ -1484,7 +1484,7 @@ const DB = {
     ]
   },
   '新聊斋': {
-    id: '新聊斋', category: 'tv', platform: '腾讯视频', subLogo: '腾讯视频', title: '新聊斋',
+    id: '新聊斋', category: 'tv', platform: 'Tencent Video', subLogo: 'Tencent Video', title: '新聊斋',
     meta: '2026 · 剧情 / 科幻奇幻', bg: 'linear-gradient(120deg, #10201c 0%, #1b322b 50%, #11151c 100%)',
     posterBg: 'linear-gradient(155deg, #245247, #0f1c19)',
     ratings: { imdb: '9.1', tmdb: '7.8', trakt: '7.9' },
@@ -1508,7 +1508,7 @@ const DB = {
     ]
   },
   '尚公主': {
-    id: '尚公主', category: 'tv', platform: '腾讯视频', subLogo: '腾讯视频', title: '尚公主', meta: '2026 · 剧情',
+    id: '尚公主', category: 'tv', platform: 'Tencent Video', subLogo: 'Tencent Video', title: '尚公主', meta: '2026 · 剧情',
     bg: 'linear-gradient(120deg, #2e1d18 0%, #472b23 50%, #161212 100%)',
     posterBg: 'linear-gradient(155deg, #6e382c, #1c0f0c)',
     ratings: { imdb: '7.3', tmdb: '6.9', trakt: '8.0' },
@@ -1526,12 +1526,12 @@ const DB = {
     type: 'movie', date: '2026', finished: true, totalEpisodes: 1, airStartDate: '2026-10-10'
   },
   '仙逆': {
-    id: '仙逆', category: 'anime', platform: '腾讯视频', subLogo: '腾讯视频', title: '仙逆', meta: '2023 · 动画 / 奇幻 / 修真',
+    id: '仙逆', category: 'anime', platform: 'Tencent Video', subLogo: 'Tencent Video', title: '仙逆', meta: '2023 · 动画 / 奇幻 / 修真',
     bg: 'linear-gradient(120deg, #151b38 0%, #252f66 50%, #10121c 100%)',
     posterBg: 'linear-gradient(155deg, #273380, #10142e)',
     ratings: { imdb: '8.4', tmdb: '8.1', trakt: '8.6', douban: '9.2' },
     desc: '平凡的少年王林，以坚韧的心智踏入仙途，在残酷的修真世界中逆天改命。',
-    type: 'tv', platform: '腾讯视频', season: '第1季',
+    type: 'tv', platform: 'Tencent Video', season: '第1季',
     finished: false, totalEpisodes: 200, airStartDate: '2026-12-20', updateMode: 'weekly', epsPerUpdate: 1, updateWeekday: 0,
     customAired: 2,
     episodes: []
@@ -1607,8 +1607,8 @@ const DB = {
 const EXTRA_PLATFORM_ITEMS = [
   { id: 'Netflix电影示例', platform: 'Netflix', category: 'movie', title: 'Netflix 热映电影', meta: '2026 · 电影 · Netflix', ratings: { tmdb: '7.8' } },
   { id: 'Netflix动漫示例', platform: 'Netflix', category: 'anime', title: 'Netflix 热门动漫', meta: '2026 · 动漫 · Netflix', ratings: { tmdb: '7.9' } },
-  { id: '腾讯电影示例', platform: '腾讯视频', category: 'movie', title: '腾讯视频热映电影', meta: '2026 · 电影 · 腾讯视频', ratings: { tmdb: '7.6' } },
-  { id: '腾讯综艺示例', platform: '腾讯视频', category: 'variety', title: '腾讯视频热门综艺', meta: '2026 · 综艺 · 腾讯视频', ratings: { tmdb: '8.0' } },
+  { id: '腾讯电影示例', platform: 'Tencent Video', category: 'movie', title: 'Tencent Video热映电影', meta: '2026 · 电影 · Tencent Video', ratings: { tmdb: '7.6' } },
+  { id: '腾讯综艺示例', platform: 'Tencent Video', category: 'variety', title: 'Tencent Video热门综艺', meta: '2026 · 综艺 · Tencent Video', ratings: { tmdb: '8.0' } },
   { id: '爱奇艺电影示例', platform: 'iQIYI', category: 'movie', title: '爱奇艺热映电影', meta: '2026 · 电影 · 爱奇艺', ratings: { tmdb: '7.5' } },
   { id: '爱奇艺动漫示例', platform: 'iQIYI', category: 'anime', title: '爱奇艺热门动漫', meta: '2026 · 动漫 · 爱奇艺', ratings: { tmdb: '7.7' } },
   { id: '爱奇艺综艺示例', platform: 'iQIYI', category: 'variety', title: '爱奇艺热门综艺', meta: '2026 · 综艺 · 爱奇艺', ratings: { tmdb: '7.9' } },
@@ -1648,28 +1648,28 @@ EXTRA_PLATFORM_ITEMS.forEach(it => {
 
 /* 其他页面数据 */
 const WATCHING_LIST = [
-  { title: '尚公主', ago: '2个月前', pct: 10.6, epText: '第1季 集1', platform: '腾讯视频', bg: 'linear-gradient(135deg,#5b3a2e,#2a1814)' },
+  { title: '尚公主', ago: '2个月前', pct: 10.6, epText: '第1季 集1', platform: 'Tencent Video', bg: 'linear-gradient(135deg,#5b3a2e,#2a1814)' },
   { title: '希望', ago: '2个月前', pct: 1.4, epText: '02:37:01', platform: 'FORBED FILMS', bg: 'linear-gradient(135deg,#3b5268,#1a242e)' },
-  { title: '仙逆', ago: '2个月前', pct: 10.9, epText: '第1季 集2/200 · 剧集', platform: '腾讯视频', bg: 'linear-gradient(135deg,#252b6e,#121538)' },
+  { title: '仙逆', ago: '2个月前', pct: 10.9, epText: '第1季 集2/200 · 剧集', platform: 'Tencent Video', bg: 'linear-gradient(135deg,#252b6e,#121538)' },
 ];
 
 const WANT_LIST = [
   { title: '复仇者联盟5', year: 2026, genre: '科幻, 动作, 冒险', platform: 'MARVEL STUDIOS', ratings: { imdb: '6.7', tmdb: '6.6', trakt: '7.2', rt: 39, popcorn: 80 }, desc: '来自三个截然不同宇宙、深受喜爱的英雄们，被命运推向一场生死对决。', color: '#1c3026' },
-  { title: '新聊斋', year: 2026, genre: '剧情, 科幻奇幻', platform: '腾讯视频', ratings: { imdb: '9.1', tmdb: '7.8', trakt: '7.9' }, desc: '市井民间，奇诡异现。人妖神鬼通世故，花木鸟兽皆有灵。', color: '#1c2f28' },
+  { title: '新聊斋', year: 2026, genre: '剧情, 科幻奇幻', platform: 'Tencent Video', ratings: { imdb: '9.1', tmdb: '7.8', trakt: '7.9' }, desc: '市井民间，奇诡异现。人妖神鬼通世故，花木鸟兽皆有灵。', color: '#1c2f28' },
   { title: '心诉', year: 2026, genre: '剧情, 悬疑', platform: 'CCTV-8', ratings: { imdb: '9.5', trakt: '8.0' }, desc: '冷静理智的检察官徐如林在一次庭审中重逢了昔日徒弟罗迅。', color: '#1f2d3c' },
 ];
 
 const WEEKLY_SCHEDULE = [
   { day: '周六', date: '12/26', tag: '上周', items: [
-    { title: '新聊斋', meta: '2026 剧情, 科幻奇幻', platform: '腾讯视频', prog: 68, time: '18:00' },
+    { title: '新聊斋', meta: '2026 剧情, 科幻奇幻', platform: 'Tencent Video', prog: 68, time: '18:00' },
     { title: '心诉', meta: '2026 剧情, 悬疑', platform: 'CCTV-8', prog: 64, time: '19:00' },
   ]},
   { day: '周日', date: '12/27', tag: '昨天', items: [
-    { title: '新聊斋', meta: '2026 剧情, 科幻奇幻', platform: '腾讯视频', prog: 74, time: '18:00' },
+    { title: '新聊斋', meta: '2026 剧情, 科幻奇幻', platform: 'Tencent Video', prog: 74, time: '18:00' },
     { title: '心诉', meta: '2026 剧情, 悬疑', platform: 'CCTV-8', prog: 72, time: '19:00' },
   ]},
   { day: '周一', date: '12/28', tag: '今天', items: [
-    { title: '新聊斋', meta: '2026 剧情, 科幻奇幻', platform: '腾讯视频', prog: 80, time: '18:00' },
+    { title: '新聊斋', meta: '2026 剧情, 科幻奇幻', platform: 'Tencent Video', prog: 80, time: '18:00' },
     { title: '心诉', meta: '2026 剧情, 悬疑', platform: 'CCTV-8', prog: 78, time: '19:00' },
   ]}
 ];
@@ -1859,7 +1859,7 @@ function renderHomeHotAndOnAir() {
         </div>
         <div class="preview-body">
           <h4>${s.id}</h4>
-          <div class="meta">电视剧 · ${s.meta} · 腾讯视频 · ${sched.statusLabel}</div>
+          <div class="meta">电视剧 · ${s.meta} · Tencent Video · ${sched.statusLabel}</div>
           <div class="preview-prog"><i style="width:${Math.round((sched.airedEpisodes / sched.totalEpisodes) * 100)}%"></i></div>
           <div class="ratings-row">${renderRatingsHTML(s.ratings)}</div>
         </div>
@@ -1880,10 +1880,10 @@ function renderHomePlatforms() {
     'Apple TV+',
     'Crunchyroll',
     'Hulu+',
-    '腾讯视频',
+    'Tencent Video',
     'iQIYI',
     'YOUKU',
-    '芒果',
+    'Mango TV',
     'bilibili'
   ];
   listEl.innerHTML = platformOrder.map(pid => `
